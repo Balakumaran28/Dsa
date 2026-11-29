@@ -1,0 +1,164 @@
+# 1462. Course Schedule IV
+
+- **LeetCode:** https://leetcode.com/problems/course-schedule-iv/
+- **Topic:** Graph, DFS, Reachability, Transitive Closure
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We are given courses and their prerequisites. For every query `[u, v]`, we need to determine whether course `u` is a prerequisite of course `v`.
+
+This is a graph reachability problem.
+
+If there is a directed path from course `u` to course `v`, then `u` is a prerequisite of `v`.
+
+For example:
+
+```text
+0 → 1 → 2 → 3
+```
+
+Here:
+- 0 is a prerequisite of 1, 2 and 3.
+- 1 is a prerequisite of 2 and 3.
+- 2 is a prerequisite of 3.
+
+My initial idea was to traverse the adjacency list from every node and store all the nodes reachable from it.
+
+Then, for every query, we can check whether the destination is reachable from the source.
+
+## 2. My Approach
+
+I used DFS to calculate the reachable nodes from every course.
+
+1. Create an adjacency list to represent the directed graph.
+2. For every prerequisite pair `[u, v]`, create a directed edge `u → v`.
+3. Create a boolean matrix `reachable[V][V]`.
+   - `reachable[u][v] = true` means course `v` is reachable from course `u`.
+4. Run DFS from every vertex:
+   - Traverse all neighbouring vertices.
+   - Mark each reachable vertex as `true` in the corresponding row of the matrix.
+   - Continue DFS to find indirectly reachable vertices.
+5. After calculating reachability for all courses, traverse the queries.
+6. For each query `[u, v]`, add `reachable[u][v]` to the answer.
+7. Return the answer list.
+
+## 3. Where I Got Stuck / My Mistake
+
+Initially, I considered using Topological Sort and checking whether the index of course `u` was smaller than the index of course `v`.
+
+However, this approach is incorrect.
+
+A topological ordering only guarantees that the source of every directed edge appears before its destination. It does not guarantee that every earlier vertex can reach every later vertex.
+
+For example:
+
+```text
+0 → 1
+0 → 2
+```
+
+A valid topological ordering is `[0, 1, 2]`.
+
+Although course 1 appears before course 2, there is no path from 1 to 2.
+
+Therefore, topological ordering alone cannot answer reachability queries.
+
+## 4. What Clicked
+
+The key realization is that this problem is about transitive reachability, not just direct prerequisites.
+
+A course can be a prerequisite through multiple intermediate courses.
+
+For example:
+
+```text
+0 → 1 → 2 → 3
+```
+
+Even though there is no direct edge from 0 to 3, course 0 is still a prerequisite of course 3.
+
+By running DFS from every vertex and storing the reachable nodes in a boolean matrix, we can answer every query in O(1) time.
+
+The important distinction:
+
+- Topological Sort gives a valid dependency ordering.
+- DFS reachability determines whether a path exists between two vertices.
+
+## 5. Final Submitted Code
+
+```java
+class Solution {
+
+    public List<Boolean> checkIfPrerequisite(
+        int numCourses,
+        int[][] prerequisites,
+        int[][] queries
+    ) {
+
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+
+        for (int i = 0; i < numCourses; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        for (int[] p : prerequisites) {
+            adj.get(p[0]).add(p[1]);
+        }
+
+        boolean[][] reachable = new boolean[numCourses][numCourses];
+
+        for (int i = 0; i < numCourses; i++) {
+            dfs(i, i, adj, reachable);
+        }
+
+        List<Boolean> ans = new ArrayList<>();
+
+        for (int[] q : queries) {
+            ans.add(reachable[q[0]][q[1]]);
+        }
+
+        return ans;
+    }
+
+    void dfs(
+        int start,
+        int node,
+        ArrayList<ArrayList<Integer>> adj,
+        boolean[][] reachable
+    ) {
+
+        for (int curr : adj.get(node)) {
+
+            if (!reachable[start][curr]) {
+
+                reachable[start][curr] = true;
+
+                dfs(start, curr, adj, reachable);
+            }
+        }
+    }
+}
+```
+
+## 6. Complexity Analysis
+
+Let:
+- `V` = Number of courses.
+- `E` = Number of prerequisites.
+- `Q` = Number of queries.
+
+- **Time Complexity:** O(V × (V + E) + Q), because we perform DFS from every vertex and answer each query in O(1).
+- **Space Complexity:** O(V² + E), for the adjacency list, reachability matrix and recursion stack.
+
+## 7. Revision Notes
+
+- This problem is about graph reachability.
+- Create a directed edge from prerequisite to dependent course.
+- Use DFS from every vertex to calculate all reachable vertices.
+- Store reachability using a boolean matrix.
+- For query `[u, v]`, check `reachable[u][v]`.
+- Direct and indirect prerequisites must both be considered.
+- Topological ordering alone cannot determine whether one particular vertex can reach another.
+- **Important:** Topological Sort gives dependency order; DFS determines actual reachability.
