@@ -1,0 +1,158 @@
+# 1376. Time Needed to Inform All Employees
+
+- **LeetCode:** https://leetcode.com/problems/time-needed-to-inform-all-employees/
+- **Topic:** Graph, Tree, BFS, Level Order Traversal
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We are given a company hierarchy where every employee has a direct manager, except the head of the company.
+
+The head starts informing employees, and each employee informs their direct subordinates after spending `informTime[i]` minutes.
+
+My initial idea is to represent the company hierarchy as a tree using an adjacency list and traverse it using BFS.
+
+Initially, I thought we could find the maximum inform time at each level and add it to the answer.
+
+However, employees at the same level may have different inform times, and their subordinates may receive the news at different times.
+
+Therefore, we need to track the cumulative time at which each employee receives the news.
+
+## 2. My Approach
+
+I used an adjacency list and BFS.
+
+### Steps
+
+1. Create a HashMap adjacency list.
+   - Key = Manager ID.
+   - Value = List of direct subordinate IDs.
+
+2. Traverse the `manager` array:
+   - If `manager[i] != -1`, add employee `i` to the subordinate list of their manager.
+
+3. Create a queue and insert `headID`.
+
+4. Create a `time` array to store the time at which each employee receives the news.
+
+5. Start BFS:
+   - Remove an employee from the queue.
+   - Update the answer using the maximum receiving time.
+   - Traverse all their direct subordinates.
+   - Calculate the receiving time of each subordinate:
+
+     `time[child] = time[parent] + informTime[parent]`
+
+   - Add each subordinate to the queue.
+
+6. After BFS completes, return the maximum receiving time.
+
+## 3. Where I Got Stuck / My Mistake
+
+Initially, I thought we could calculate the maximum `informTime` among all employees at each level and add it to the answer.
+
+But this is incorrect because employees at the same level can inform their subordinates simultaneously.
+
+For example:
+
+```text
+       0 (2)
+      /     \
+    1 (5)   2 (1)
+    /        \
+  3 (0)      4 (0)
+```
+
+- Employee 0 informs employees 1 and 2 after 2 minutes.
+- Employee 1 informs employee 3 after another 5 minutes.
+- Employee 2 informs employee 4 after another 1 minute.
+
+Employee 3 receives the news at minute 7, while employee 4 receives it at minute 3.
+
+The answer is 7, not the sum of all inform times.
+
+Another small mistake in my original code was:
+
+`answer = +max;`
+
+This assigns the value of `max` to answer rather than adding it. However, the corrected approach does not require adding maximum values level by level.
+
+## 4. What Clicked
+
+The key realization is that we need to calculate the cumulative receiving time of every employee.
+
+For every manager-subordinate relationship:
+
+`time[child] = time[parent] + informTime[parent]`
+
+Employees at the same level can receive and spread the news independently.
+
+Therefore, we should track each employee's individual receiving time instead of calculating the maximum inform time at each BFS level.
+
+The final answer is the maximum receiving time among all employees.
+
+## 5. Final Submitted Code
+
+```java id="n5q3kd"
+class Solution {
+    public int numOfMinutes(int n, int headID, int[] manager, int[] informTime) {
+
+        HashMap<Integer, ArrayList<Integer>> adj = new HashMap<>();
+
+        for (int i = 0; i < n; i++) {
+            if (manager[i] != -1) {
+                adj.putIfAbsent(manager[i], new ArrayList<>());
+                adj.get(manager[i]).add(i);
+            }
+        }
+
+        Queue<Integer> q = new LinkedList<>();
+        int[] time = new int[n];
+
+        q.offer(headID);
+
+        int answer = 0;
+
+        while (!q.isEmpty()) {
+
+            int node = q.poll();
+
+            answer = Math.max(answer, time[node]);
+
+            if (adj.containsKey(node)) {
+                for (int curr : adj.get(node)) {
+
+                    time[curr] = time[node] + informTime[node];
+
+                    q.offer(curr);
+                }
+            }
+        }
+
+        return answer;
+    }
+}
+```
+
+## 6. Complexity Analysis
+
+Let `N` be the number of employees.
+
+- **Time Complexity:** O(N), because every employee and every manager-subordinate relationship is processed once.
+- **Space Complexity:** O(N), for the adjacency list, queue and time array.
+
+## 7. Revision Notes
+
+- The company hierarchy can be represented as a tree.
+- Use an adjacency list to store manager-subordinate relationships.
+- Start BFS from `headID`.
+- Use a time array to store when each employee receives the news.
+- Calculate child receiving time using:
+
+  `time[child] = time[parent] + informTime[parent]`
+
+- Employees at the same level can spread the news simultaneously.
+- Do not simply add the maximum inform time of every level.
+- Return the maximum receiving time among all employees.
+- **Important:** In BFS problems involving different time costs at each node, track cumulative time rather than just the level number.
