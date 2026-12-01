@@ -1,0 +1,153 @@
+# 29. Divide Two Integers
+
+- **LeetCode:** https://leetcode.com/problems/divide-two-integers/
+- **Topic:** Bit Manipulation, Binary Search on Powers of Two, Math
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We need to divide two integers without using multiplication, division, or modulo operators.
+
+The basic idea is to repeatedly subtract the divisor from the dividend and count how many times we can subtract it.
+
+However, repeated subtraction would be too slow for large numbers.
+
+Instead, we can use **bit shifting** to subtract larger multiples of the divisor at once.
+
+Using left shift:
+
+- `dvs << 1` represents divisor × 2.
+- `dvs << 2` represents divisor × 4.
+- `dvs << 3` represents divisor × 8.
+
+We repeatedly find the largest power-of-two multiple of the divisor that can fit into the remaining dividend.
+
+## 2. My Approach
+
+### Step 1: Determine the sign
+
+Use XOR to determine whether the final answer should be positive or negative.
+
+- Both numbers have the same sign → positive result.
+- Different signs → negative result.
+
+### Step 2: Convert both numbers to positive long values
+
+Use:
+
+`Math.abs((long) dividend)`
+
+We convert to `long` before taking the absolute value because `Integer.MIN_VALUE` cannot be represented as a positive `int`.
+
+### Step 3: Find the largest multiple using bit shifting
+
+While the remaining dividend is greater than or equal to the divisor:
+
+1. Initialize `c = 0`.
+2. Keep shifting the divisor left while the shifted value is less than or equal to the remaining dividend.
+3. The largest valid shift is `c`.
+4. Add `1L << c` to the quotient.
+5. Subtract `dvs << c` from the remaining dividend.
+
+### Step 4: Handle integer overflow
+
+The result must fit within the Java `int` range.
+
+- If the result is positive and exceeds `Integer.MAX_VALUE`, return `Integer.MAX_VALUE`.
+- If the result is negative and its magnitude exceeds `2^31`, return `Integer.MIN_VALUE`.
+
+### Step 5: Return the signed result
+
+Apply the calculated sign to the quotient.
+
+## 3. Where I Got Stuck / My Mistake
+
+The important part is understanding how bit shifting helps us divide faster.
+
+Instead of subtracting the divisor one time per iteration, we subtract its largest possible power-of-two multiple.
+
+For example:
+
+`100 / 3`
+
+Instead of subtracting 3 repeatedly:
+
+- `3 × 32 = 96` → subtract 96, remaining = 4, quotient = 32.
+- `3 × 1 = 3` → subtract 3, remaining = 1, quotient = 33.
+
+Answer = `33`.
+
+This is why bit shifting makes the approach much faster than ordinary repeated subtraction.
+
+## 4. What Clicked
+
+The key realization is:
+
+`dvs << c`
+
+represents the divisor multiplied by `2^c`.
+
+And:
+
+`1L << c`
+
+represents the corresponding quotient contribution.
+
+We subtract the largest possible multiple and repeat with the remaining dividend.
+
+Another important realization is that we must convert the numbers to `long` before applying `Math.abs()` to safely handle `Integer.MIN_VALUE`.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public int divide(int dividend, int divisor) {
+
+            boolean sign = !((dividend < 0) ^ (divisor < 0));
+
+            long dvd = Math.abs((long) dividend);
+            long dvs = Math.abs((long) divisor);
+
+            long ans = 0;
+
+            while (dvd >= dvs) {
+
+                int c = 0;
+
+                while (dvd >= (dvs << (c + 1))) {
+                    c++;
+                }
+
+                ans += (1L << c);
+
+                dvd -= (dvs << c);
+            }
+
+            if (sign && ans > Integer.MAX_VALUE)
+                return Integer.MAX_VALUE;
+
+            if (!sign && ans > (1L << 31))
+                return Integer.MIN_VALUE;
+
+            return sign ? (int) ans : (int) (-ans);
+        }
+    }
+
+## 6. Complexity Analysis
+
+Let N represent the magnitude of the dividend.
+
+- **Time Complexity:** O(log² N) — the outer loop subtracts at least one divisor multiple each iteration, and the inner loop finds the largest power-of-two multiple using shifts. More precisely, the number of outer iterations is O(log N), with O(log N) work in the inner loop.
+- **Space Complexity:** O(1) — only a constant number of variables are used.
+
+## 7. Revision Notes
+
+- Division can be implemented using repeated subtraction.
+- Repeated subtraction is slow for large numbers.
+- Use left shift (`<<`) to calculate powers-of-two multiples.
+- `dvs << c` gives the largest divisor multiple to subtract.
+- `1L << c` gives the corresponding quotient contribution.
+- Use XOR to determine the result sign.
+- Convert to `long` before `Math.abs()` to handle `Integer.MIN_VALUE`.
+- Handle positive and negative integer overflow separately.
+- **Important:** Subtract the largest possible power-of-two multiple instead of subtracting the divisor one at a time.
