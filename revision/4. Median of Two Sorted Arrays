@@ -1,0 +1,169 @@
+# 4. Median of Two Sorted Arrays
+
+- **LeetCode:** https://leetcode.com/problems/median-of-two-sorted-arrays/
+- **Topic:** Binary Search, Arrays, Partitioning
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We are given two sorted arrays, and we need to find their median without merging them.
+
+Merging both arrays and finding the middle element would take O(m + n) time.
+
+Instead, we can use **Binary Search on the smaller array** to find a correct partition between the two arrays.
+
+The main idea is to divide both arrays into left and right halves such that:
+
+- Every element in the left half is less than or equal to every element in the right half.
+- The left half contains the same number of elements as the right half, or one extra element when the total length is odd.
+
+Once we find this correct partition, we can calculate the median using only four boundary values.
+
+## 2. My Approach
+
+### Step 1: Always binary search the smaller array
+
+If `nums1` is larger than `nums2`, swap them by recursively calling the function with reversed arguments.
+
+This ensures binary search runs on the smaller array and helps maintain valid partition boundaries.
+
+### Step 2: Calculate partition positions
+
+Let:
+
+- `x` = length of the first array.
+- `y` = length of the second array.
+- `pX` = partition position in the first array.
+- `pY` = partition position in the second array.
+
+Calculate:
+
+`pY = (x + y + 1) / 2 - pX`
+
+This ensures the left partition contains half of the total elements, with one extra element when the total length is odd.
+
+### Step 3: Identify the four boundary elements
+
+We need four values around the partitions:
+
+- `mlx` = Maximum element on the left side of `nums1`.
+- `mrx` = Minimum element on the right side of `nums1`.
+- `mly` = Maximum element on the left side of `nums2`.
+- `mry` = Minimum element on the right side of `nums2`.
+
+Use `Integer.MIN_VALUE` and `Integer.MAX_VALUE` when a partition reaches an array boundary.
+
+### Step 4: Check whether the partition is valid
+
+The partition is correct when:
+
+`mlx <= mry && mly <= mrx`
+
+This ensures that every element in the combined left partition is less than or equal to every element in the combined right partition.
+
+### Step 5: Calculate the median
+
+If the total number of elements is even:
+
+`Median = (max(mlx, mly) + min(mrx, mry)) / 2`
+
+If the total number of elements is odd:
+
+`Median = max(mlx, mly)`
+
+### Step 6: Adjust binary search
+
+If the partition is invalid:
+
+- If `mlx > mry`, move the partition in `nums1` to the left.
+- Otherwise, move the partition in `nums1` to the right.
+
+Continue until a valid partition is found.
+
+## 3. Where I Got Stuck / My Mistake
+
+The most important part of this problem is understanding the partition positions.
+
+We are not searching for a particular element. Instead, we are searching for the correct position to divide both arrays.
+
+The second important point is handling array boundaries.
+
+Using `Integer.MIN_VALUE` and `Integer.MAX_VALUE` allows us to compare partition boundaries without writing separate conditions for every edge case.
+
+## 4. What Clicked
+
+The key realization is that we don't need to merge the arrays or visit every element.
+
+We only need to find a partition where:
+
+`Left side elements <= Right side elements`
+
+Once this condition is satisfied, the median is determined by the largest element on the left and the smallest element on the right.
+
+Binary Search helps us find this partition efficiently.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+            if(nums1.length > nums2.length){
+                return findMedianSortedArrays(nums2, nums1);
+            }
+
+            int x = nums1.length;
+            int y = nums2.length;
+
+            int low = 0, high = x;
+
+            while(low <= high){
+                int pX = (low + high) / 2;
+                int pY = (x + y + 1) / 2 - pX;
+
+                int mlx = (pX == 0) ? Integer.MIN_VALUE : nums1[pX - 1];
+                int mrx = (pX == x) ? Integer.MAX_VALUE : nums1[pX];
+
+                int mly = (pY == 0) ? Integer.MIN_VALUE : nums2[pY - 1];
+                int mry = (pY == y) ? Integer.MAX_VALUE : nums2[pY];
+
+                if(mlx <= mry && mly <= mrx){
+                    if((x + y) % 2 == 0){
+                        return ((double)Math.max(mlx, mly) + Math.min(mrx, mry)) / 2;
+                    }
+                    else{
+                        return (double)Math.max(mlx, mly);
+                    }
+                }
+                else if(mlx > mry){
+                    high = pX - 1;
+                }
+                else{
+                    low = pX + 1;
+                }
+            }
+
+            return 0.0;
+        }
+    }
+
+## 6. Complexity Analysis
+
+Let:
+- `m` = length of `nums1`.
+- `n` = length of `nums2`.
+- Assume `m <= n` after the initial swap.
+
+- **Time Complexity:** O(log(min(m, n))) because binary search is performed on the smaller array.
+- **Space Complexity:** O(1) auxiliary space. The recursive swap call uses only constant stack space.
+
+## 7. Revision Notes
+
+- Never merge the arrays for this optimized solution.
+- Always perform binary search on the smaller array.
+- Calculate the second partition using `(x + y + 1) / 2 - pX`.
+- Track four boundary values: `mlx`, `mrx`, `mly`, `mry`.
+- Valid partition condition: `mlx <= mry && mly <= mrx`.
+- Even length: average of the maximum left and minimum right.
+- Odd length: maximum element on the left.
+- If `mlx > mry`, move left; otherwise, move right.
+- **Important:** Binary Search is being used to find the correct partition, not to find a target element.
