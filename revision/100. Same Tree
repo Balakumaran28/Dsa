@@ -1,0 +1,30 @@
+# 100. Same Tree
+
+- **LeetCode:** https://leetcode.com/problems/same-tree/
+- **Topic:** Binary Tree, DFS, Recursion, Tree Traversal
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We are given two binary trees, and we need to check whether they are exactly the same.
+
+Two binary trees are considered the same if:
+
+1. Both trees have the same structure.
+2. Corresponding nodes have the same values.
+
+I used recursive DFS to compare both trees simultaneously.
+
+At every step, I compare the current nodes of both trees and recursively check their left and right subtrees.
+
+## 2. My Approach
+
+I used a recursive function `inOrder()` to compare the two trees.
+
+### Step 1: Base case – Both nodes are null
+
+If both nodes are `null`, they are equal.
+
+```java
+if (p == null && q == null) return true;
