@@ -1,0 +1,109 @@
+# 14. Longest Common Prefix
+
+- **LeetCode:** https://leetcode.com/problems/longest-common-prefix/
+- **Topic:** Arrays, Strings, Sorting
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We need to find the longest prefix that is common among all the given strings.
+
+Instead of comparing every string individually, I used sorting to simplify the problem.
+
+After sorting the strings lexicographically:
+- The first string will be the lexicographically smallest.
+- The last string will be the lexicographically largest.
+
+The longest common prefix of these two strings will also be the common prefix of the entire array.
+
+Therefore, we only need to compare the first and last strings.
+
+## 2. My Approach
+
+1. Sort the given string array using `Arrays.sort(strs)`.
+2. Store the first string in `s1`.
+3. Store the last string in `s2`.
+4. Initialize `index = 0`.
+5. Compare characters at the same index in both strings.
+6. If the characters match, increment `index`.
+7. If they differ, stop the comparison.
+8. Return the substring from index `0` to `index`.
+
+If no characters match, return an empty string.
+
+## 3. Where I Got Stuck / My Mistake
+
+The important observation is that after sorting, we don't need to compare every string.
+
+The first and last strings are sufficient because they represent the two extremes in lexicographical order.
+
+If their characters match at a particular position, all strings between them must share that prefix character as well.
+
+## 4. What Clicked
+
+The key realization is that sorting reduces the problem to comparing just two strings.
+
+Example:
+
+`strs = ["flower", "flow", "flight"]`
+
+After sorting:
+
+`["flight", "flow", "flower"]`
+
+Compare:
+
+- `s1 = "flight"`
+- `s2 = "flower"`
+
+Character comparison:
+
+- `f == f`
+- `l == l`
+- `i != o`
+
+Therefore, the longest common prefix is:
+
+`"fl"`
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public String longestCommonPrefix(String[] strs) {
+            Arrays.sort(strs);
+
+            String s1 = strs[0];
+            String s2 = strs[strs.length - 1];
+
+            int index = 0;
+
+            while (index < s1.length()) {
+                if (s1.charAt(index) == s2.charAt(index)) {
+                    index++;
+                } else {
+                    break;
+                }
+            }
+
+            return index == 0 ? "" : s1.substring(0, index);
+        }
+    }
+
+## 6. Complexity Analysis
+
+Let:
+- N = Number of strings.
+- M = Maximum length of a string.
+
+- **Time Complexity:** O(N log N × M) for sorting the strings, followed by O(M) for comparing the first and last strings.
+- **Space Complexity:** Depends on the sorting implementation; the comparison itself uses O(1) auxiliary space, excluding the sorting overhead.
+
+## 7. Revision Notes
+
+- Sorting helps identify the two strings that determine the common prefix.
+- Compare only the first and last strings after sorting.
+- Stop when characters differ.
+- Use `substring(0, index)` to extract the common prefix.
+- If `index == 0`, return an empty string.
+- **Important:** The common prefix of the lexicographically smallest and largest strings is the common prefix of the entire sorted array.
