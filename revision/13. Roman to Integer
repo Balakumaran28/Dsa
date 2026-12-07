@@ -1,0 +1,110 @@
+# 13. Roman to Integer
+
+- **LeetCode:** https://leetcode.com/problems/roman-to-integer/
+- **Topic:** Strings, HashMap, Simulation
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+Roman numerals use seven symbols, each representing a specific value.
+
+Normally, we add the values of the symbols. However, there are special cases where a smaller value appears before a larger value. In those cases, we subtract the smaller value.
+
+Examples:
+- `VI` = 5 + 1 = 6
+- `IV` = 5 - 1 = 4
+- `IX` = 10 - 1 = 9
+
+I used a HashMap to store the value of each Roman symbol.
+
+Instead of traversing from left to right, I traverse the string from right to left.
+
+## 2. My Approach
+
+1. Create a HashMap to store Roman symbols and their corresponding integer values.
+2. Initialize `ans = 0`.
+3. Traverse the string from right to left.
+4. Get the current symbol's value using `hm.get()`.
+5. Check whether the previous symbol has a smaller value than the current symbol.
+   - If yes, subtract the previous symbol's value from the current value and add the result to `ans`.
+   - Decrement `i` to skip the previous symbol because it has already been processed.
+6. Otherwise, add the current symbol's value directly to `ans`.
+7. Return the final answer.
+
+## 3. Where I Got Stuck / My Mistake
+
+The important part is handling subtractive combinations such as `IV`, `IX`, `XL`, `XC`, `CD`, and `CM`.
+
+When traversing from right to left:
+
+- If the previous symbol is smaller than the current symbol, subtraction is required.
+- Otherwise, normal addition is performed.
+
+For example, in `IV`, when we reach `V`, we check the previous symbol `I`. Since `I < V`, we calculate `5 - 1 = 4` and skip `I` in the next iteration.
+
+## 4. What Clicked
+
+The key realization is that traversing from right to left makes it easy to identify subtractive combinations by comparing the current symbol with the previous symbol.
+
+Example:
+
+` s = "MCMXCIV" `
+
+| Symbol(s) | Calculation | Running total |
+|---|---:|---:|
+| V | +5 | 5 |
+| IV | + (5 - 1) | 9 |
+| C | +100 | 109 |
+| XC | + (100 - 10) | 199 |
+| M | +1000 | 1199 |
+| CM | + (1000 - 100) | 2099 |
+
+Final answer = `1994`.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public int romanToInt(String s) {
+            HashMap<Character, Integer> hm = new HashMap<>();
+
+            hm.put('I', 1);
+            hm.put('V', 5);
+            hm.put('X', 10);
+            hm.put('L', 50);
+            hm.put('C', 100);
+            hm.put('D', 500);
+            hm.put('M', 1000);
+
+            int ans = 0;
+
+            for (int i = s.length() - 1; i >= 0; i--) {
+                int curr = hm.get(s.charAt(i));
+
+                if (i > 0 && hm.get(s.charAt(i - 1)) < curr) {
+                    ans += curr - hm.get(s.charAt(i - 1));
+                    i--;
+                } else {
+                    ans += curr;
+                }
+            }
+
+            return ans;
+        }
+    }
+
+## 6. Complexity Analysis
+
+Let N be the length of the Roman numeral string.
+
+- **Time Complexity:** O(N), because we traverse the string once. HashMap lookups take O(1) average time.
+- **Space Complexity:** O(1), because the HashMap contains only seven fixed Roman symbols.
+
+## 7. Revision Notes
+
+- Use a HashMap to map Roman symbols to integer values.
+- Traverse the string from right to left.
+- If the previous symbol is smaller than the current symbol, subtract it.
+- Otherwise, add the current value normally.
+- Decrement `i` after processing a subtractive pair to avoid processing the same symbol twice.
+- **Important:** `IV`, `IX`, `XL`, `XC`, `CD`, and `CM` are subtractive combinations.
