@@ -1,0 +1,59 @@
+# 112. Path Sum
+
+- **LeetCode:** https://leetcode.com/problems/path-sum/
+- **Topic:** Binary Tree, DFS, Recursion
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We need to check whether the binary tree contains a root-to-leaf path whose sum equals the given `targetSum`.
+
+My idea is to use DFS (Depth First Search) to explore every possible root-to-leaf path.
+
+While traversing the tree:
+- Maintain the sum of nodes visited so far.
+- Add the current node's value to the sum.
+- When we reach a leaf node, compare the accumulated sum with the target.
+
+If any root-to-leaf path matches the target, return `true`. Otherwise, return `false`.
+
+## 2. My Approach
+
+1. Start DFS from the root with an initial sum of `0`.
+2. If the current node is `null`, return `false`.
+3. Calculate the updated sum:
+
+   `newSum = sum + root.val`
+
+4. Check whether the current node is a leaf:
+   - Both left and right children are `null`.
+   - If it is a leaf, return `newSum == target`.
+5. Recursively explore the right subtree.
+6. Recursively explore the left subtree.
+7. Return `true` if either subtree contains a valid path.
+
+   `rightTree || leftTree`
+
+## 3. Where I Got Stuck / My Mistake
+
+The important part is checking the path sum only when we reach a leaf node.
+
+We should not return `true` just because an intermediate node makes the sum equal to the target. The path must continue until a leaf node.
+
+Also, a `null` node should return `false` because it cannot form a valid root-to-leaf path.
+
+## 4. What Clicked
+
+The key realization is that DFS allows us to explore every root-to-leaf path while maintaining the running sum.
+
+Example:
+
+```text
+        5
+       / \
+      4   8
+     /   / \
+    11  13  4
+   /  \       \
+  7    2       1
