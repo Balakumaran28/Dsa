@@ -1,0 +1,99 @@
+# 66. Plus One
+
+- **LeetCode:** https://leetcode.com/problems/plus-one/
+- **Topic:** Arrays, Strings, BigInteger
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We are given an array of digits representing a large integer. We need to add one to that number and return the result as an array of digits.
+
+My approach is to convert the digit array into a String, then convert that String into a `BigInteger`.
+
+Since `BigInteger` supports very large numbers, it avoids integer overflow.
+
+After adding one, I convert the result back into a String and then into an integer array.
+
+## 2. My Approach
+
+1. Create an empty String called `sum`.
+2. Traverse the digits array and append each digit to the String.
+3. Convert the String into a `BigInteger`.
+4. Add `BigInteger.ONE` to the number.
+5. Convert the updated number into a String.
+6. Split the String into individual digits.
+7. Create a result array of the same length.
+8. Convert each digit back into an integer and store it in the result array.
+9. Return the result array.
+
+## 3. Where I Got Stuck / My Mistake
+
+The main challenge is handling numbers that exceed the range of primitive data types such as `int` and `long`.
+
+Using `BigInteger` solves this problem because it supports arbitrarily large integer values.
+
+One important point is that normal integer conversion may cause overflow for large inputs.
+
+## 4. What Clicked
+
+The key realization is that we can use String conversion to move between the array representation and the number representation.
+
+Example:
+
+`digits = [1, 2, 3]`
+
+Conversion:
+
+- String = `"123"`
+- BigInteger = `123`
+- Add one = `124`
+- Convert back to digits = `[1, 2, 4]`
+
+Output:
+
+`[1, 2, 4]`
+
+## 5. Final Submitted Code
+
+    import java.math.BigInteger;
+
+    class Solution {
+        public int[] plusOne(int[] digits) {
+            String sum = "";
+
+            for (int i = 0; i < digits.length; i++) {
+                sum += String.valueOf(digits[i]);
+            }
+
+            BigInteger sm = new BigInteger(sum);
+            sm = sm.add(BigInteger.ONE);
+
+            String[] s = String.valueOf(sm).split("");
+
+            int l = s.length;
+            int[] result = new int[l];
+
+            for (int j = 0; j < l; j++) {
+                result[j] = Integer.valueOf(s[j]);
+            }
+
+            return result;
+        }
+    }
+
+## 6. Complexity Analysis
+
+Let N be the number of digits.
+
+- **Time Complexity:** O(N²) in this implementation because repeated String concatenation can copy the existing contents, and the conversion operations also process the digits.
+- **Space Complexity:** O(N) for the String representations, BigInteger value, split array, and result array.
+
+## 7. Revision Notes
+
+- Convert the digit array into a String.
+- Use `BigInteger` to handle very large numbers.
+- Add one using `BigInteger.ONE`.
+- Convert the result back into individual digits.
+- Store the digits in a new integer array.
+- **Important:** `BigInteger` avoids overflow when the number exceeds the `int` or `long` range.
