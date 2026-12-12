@@ -1,0 +1,62 @@
+# Reconstruct the Tree
+
+- **Platform:** Coding Problem
+- **Topic:** Binary Tree, Level Order Traversal, Tree Construction
+- **Language:** C
+- **Status:** Solved
+
+## 1. My Intuition
+
+We are given the level order traversal of a complete binary tree and need to reconstruct the original tree.
+
+Since the traversal is already in level order, the nodes are arranged in the same order as their positions in a complete binary tree.
+
+For a node at index `i` in the array:
+
+- Left child is at index `2*i + 1`.
+- Right child is at index `2*i + 2`.
+
+My idea is to create all the tree nodes first and then connect their left and right children using these index relationships.
+
+## 2. My Approach
+
+1. Check whether the input size is zero. If so, return `NULL`.
+2. Create an array of node pointers to store all the tree nodes.
+3. Traverse the input array:
+   - Allocate memory for each node.
+   - Assign its label from the traversal array.
+   - Initialize its left and right pointers to `NULL`.
+4. Traverse the node pointer array again.
+5. For every node at index `i`:
+   - Calculate the left child index: `2*i + 1`.
+   - Calculate the right child index: `2*i + 2`.
+   - Connect the children only if their indices are within the array bounds.
+6. Store the first node as the root.
+7. Free the temporary pointer array and return the root.
+
+## 3. Where I Got Stuck / My Mistake
+
+Initially, I tried to construct the tree level by level using nested loops and calculating the number of nodes at each level.
+
+The unnecessary complexity was in maintaining separate level counters.
+
+The important realization was that a complete binary tree already follows a fixed array-index relationship.
+
+We don't need to calculate the number of nodes at each level.
+
+## 4. What Clicked
+
+The key realization is that level order traversal of a complete binary tree directly maps to array indices.
+
+Example:
+
+`traversal = [2, 1, 3, 5, 7, 6, 4]`
+
+The tree structure becomes:
+
+```text
+          2
+        /   \
+       1     3
+      / \   / \
+     5   7 6   4
