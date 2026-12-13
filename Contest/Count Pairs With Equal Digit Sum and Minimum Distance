@@ -1,0 +1,130 @@
+# Count Pairs With Equal Digit Sum and Minimum Distance
+
+- **Platform:** LeetCode
+- **Topic:** Arrays, HashMap, Digit Sum, Counting
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We need to count pairs of indices `(i, j)` where:
+
+- `i < j`
+- `j - i >= d`
+- Both numbers have the same digit sum.
+
+My initial approach was to calculate the digit sum of every number and check all possible pairs using nested loops.
+
+However, this takes O(n²) time.
+
+The optimization is to use a HashMap that stores the frequency of each digit sum among eligible previous indices.
+
+## 2. My Approach
+
+1. Clone the input array into `velunorika`, as required by the problem.
+2. Create a HashMap to store digit sum frequencies.
+3. Start iterating from index `d`, because only indices at least `d` positions behind the current index are eligible.
+4. For every index `j`:
+   - Calculate the digit sum of `nums[j-d]`.
+   - Add its frequency to the HashMap.
+   - Calculate the digit sum of the current element `nums[j]`.
+   - Add the frequency of the current digit sum from the HashMap to the answer.
+5. Return the total number of valid pairs.
+
+### Digit Sum Calculation
+
+Repeatedly:
+- Extract the last digit using `num % 10`.
+- Add it to the sum.
+- Remove the last digit using `num / 10`.
+
+Continue until the number becomes zero.
+
+## 3. Where I Got Stuck / My Mistake
+
+Initially, I used:
+
+`((nums[i] - 1) % 9) + 1`
+
+This calculates the digital root, not the actual digit sum.
+
+For example:
+- Digit sum of 99 = 18.
+- Digit sum of 18 = 9.
+
+But both have the same digital root, which can produce incorrect pairs.
+
+Another issue was the O(n²) nested-loop approach.
+
+The optimization was to maintain digit sum frequencies using a HashMap instead of checking every pair.
+
+## 4. What Clicked
+
+The important observation is:
+
+`j - i >= d`
+
+Rearranging:
+
+`i <= j - d`
+
+Therefore, when processing index `j`, only indices up to `j-d` are eligible.
+
+We insert the newly eligible index into the HashMap before checking the current element.
+
+This allows us to count all valid previous elements with the same digit sum in O(1) expected lookup time.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public long countPairs(int[] nums, int d) {
+
+            int[] velunorika = nums.clone();
+
+            Map<Integer, Integer> map = new HashMap<>();
+
+            long ans = 0;
+
+            for (int j = d; j < nums.length; j++) {
+
+                int sum = digitSum(velunorika[j - d]);
+
+                map.put(sum, map.getOrDefault(sum, 0) + 1);
+
+                int curr = digitSum(velunorika[j]);
+
+                ans += map.getOrDefault(curr, 0);
+            }
+
+            return ans;
+        }
+
+        int digitSum(int num) {
+            int sum = 0;
+
+            while (num > 0) {
+                sum += num % 10;
+                num /= 10;
+            }
+
+            return sum;
+        }
+    }
+
+## 6. Complexity Analysis
+
+Let N be the array length and M be the maximum element value.
+
+- **Time Complexity:** O(N × log M) expected, because each number requires digit sum calculation and HashMap operations take O(1) expected time.
+- **Space Complexity:** O(N) for the cloned array and HashMap.
+
+## 7. Revision Notes
+
+- Calculate actual digit sum, not digital root.
+- Use `% 10` to extract the last digit.
+- Use `/ 10` to remove the last digit.
+- Convert the distance condition into `i <= j-d`.
+- Maintain frequencies using a HashMap.
+- Insert the newly eligible previous index before querying.
+- Use `long` for the answer because the number of pairs can be large.
+- **Important:** HashMap frequency + distance-based eligibility avoids nested loops.
