@@ -1,0 +1,100 @@
+# Longest Good Subsequence
+
+- **Platform:** LeetCode
+- **Topic:** Arrays, Mathematics, Greedy Observation
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+We need to find the longest subsequence where the difference between the indices of every pair of adjacent selected elements is a prime number.
+
+The important observation is that the smallest prime number is 2.
+
+Therefore, the minimum possible difference between adjacent selected indices is 2.
+
+To maximize the subsequence length, we can select every alternate index:
+
+`0, 2, 4, 6, ...`
+
+The difference between every adjacent selected index is 2, which is prime.
+
+The actual values of the array do not matter. Only the indices matter.
+
+## 2. My Approach
+
+1. Find the length of the array, `n`.
+2. Select indices starting from 0 with a gap of 2.
+3. This gives the maximum possible number of selected elements.
+4. Return:
+
+   `(n + 1) / 2`
+
+This works because every adjacent selected index must have a difference of at least 2.
+
+## 3. Where I Got Stuck / My Mistake
+
+No major mistake in the submitted solution.
+
+The important observation was that we don't need to examine the actual array values or check whether individual differences are prime.
+
+Since 2 is the smallest prime, selecting every alternate index achieves the maximum possible length.
+
+## 4. What Clicked
+
+For example:
+
+`nums = [12, 5, 10, 13, 15, 6]`
+
+Select indices:
+
+`0, 2, 4`
+
+Differences:
+
+- `2 - 0 = 2`
+- `4 - 2 = 2`
+
+Both differences are prime.
+
+Therefore, the subsequence length is 3.
+
+The maximum possible length is:
+
+`(6 + 1) / 2 = 3`
+
+### Why is this optimal?
+
+If we select K elements, the distance from the first selected index to the last must be at least `2 × (K - 1)`.
+
+Since the entire index range is at most `n - 1`:
+
+`2 × (K - 1) <= n - 1`
+
+Therefore:
+
+`K <= (n + 1) / 2`
+
+Our approach achieves this upper bound, so it is optimal.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public int longestGoodSubsequence(int[] nums) {
+            return (nums.length + 1) / 2;
+        }
+    }
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** O(1), because only the array length is used.
+- **Space Complexity:** O(1), because no additional data structures are required.
+
+## 7. Revision Notes
+
+- The smallest prime number is 2.
+- Adjacent selected indices must differ by at least 2.
+- Selecting every alternate index achieves the maximum length.
+- Actual array values are irrelevant.
+- Formula: `(n + 1) / 2`.
+- **Important:** Prove the upper bound and show that the construction achieves it.
