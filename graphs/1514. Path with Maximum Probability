@@ -1,0 +1,130 @@
+# 1514. Path with Maximum Probability
+
+- **LeetCode:** https://leetcode.com/problems/path-with-maximum-probability/
+- **Topic:** Graph, Modified Dijkstra's Algorithm, Priority Queue, Maximum Probability
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+Initially, I thought of using DFS to explore all possible paths from the start node to the destination.
+
+For every path, I would multiply the probabilities of its edges and maintain the maximum probability found.
+
+If a path cannot reach the destination, it contributes 0.
+
+However, exploring every possible path can be inefficient.
+
+## 2. My Approach
+
+Used Modified Dijkstra's Algorithm.
+
+1. Build an adjacency list containing the adjacent node and edge probability.
+2. Maintain a `best[]` array to store the maximum probability discovered for every node.
+3. Initialize the starting node's probability as 1.0.
+4. Use a max-heap to process the node with the highest probability first.
+5. For every adjacent node, calculate:
+
+   `newProbability = currentProbability * edgeProbability`
+
+6. Update the adjacent node only if the new probability is greater than its existing best probability.
+7. Skip outdated priority queue entries.
+8. Return the maximum probability when the destination is reached.
+9. If the destination cannot be reached, return 0.0.
+
+## 3. Where I Got Stuck / My Mistake
+
+- Initially confused about how DFS would identify whether a path actually reached the destination.
+- Understood that a dead-end path can return 0.
+- Was unsure how to prevent infinite revisiting in an undirected graph.
+- Learned that maintaining the best probability for each node prevents unnecessary updates.
+- Initially thought Dijkstra was only applicable to minimum-distance problems.
+
+## 4. What Clicked
+
+- Dijkstra can be modified to maximize probability instead of minimizing distance.
+- Ordinary Dijkstra adds edge weights; this problem multiplies probabilities.
+- A max-heap is required instead of a min-heap.
+- `best[]` stores the best probability discovered for each node.
+- An outdated priority queue entry can be skipped if its probability is lower than `best[node]`.
+- The starting probability is 1.0 because no edge has been traversed yet.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public double maxProbability(int n, int[][] edges, double[] succProb,
+                                     int start, int end) {
+
+            ArrayList<ArrayList<double[]>> adj = new ArrayList<>();
+
+            for (int i = 0; i < n; i++) {
+                adj.add(new ArrayList<>());
+            }
+
+            for (int i = 0; i < edges.length; i++) {
+                int u = edges[i][0];
+                int v = edges[i][1];
+                double p = succProb[i];
+
+                adj.get(u).add(new double[]{v, p});
+                adj.get(v).add(new double[]{u, p});
+            }
+
+            double[] best = new double[n];
+            best[start] = 1.0;
+
+            PriorityQueue<double[]> pq =
+                new PriorityQueue<>((a, b) ->
+                    Double.compare(b[1], a[1]));
+
+            pq.offer(new double[]{start, 1.0});
+
+            while (!pq.isEmpty()) {
+                double[] curr = pq.poll();
+
+                int node = (int) curr[0];
+                double prob = curr[1];
+
+                if (prob < best[node]) {
+                    continue;
+                }
+
+                if (node == end) {
+                    return prob;
+                }
+
+                for (double[] next : adj.get(node)) {
+                    int adjNode = (int) next[0];
+                    double edgeProb = next[1];
+
+                    double newProb = prob * edgeProb;
+
+                    if (newProb > best[adjNode]) {
+                        best[adjNode] = newProb;
+                        pq.offer(new double[]{adjNode, newProb});
+                    }
+                }
+            }
+
+            return 0.0;
+        }
+    }
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** O((V + E) log V)
+- **Space Complexity:** O(V + E)
+
+Where:
+- V = Number of vertices.
+- E = Number of edges.
+
+## 7. Revision Notes
+
+- Maximum probability → Max Heap.
+- Minimum distance → Min Heap.
+- Probability accumulation → Multiplication.
+- Distance accumulation → Addition.
+- Initialize source probability with 1.0.
+- Maintain the best probability for every node.
+- Skip outdated priority queue entries.
