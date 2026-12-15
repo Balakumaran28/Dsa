@@ -1,0 +1,63 @@
+# 183. Customers Who Never Order
+
+- **LeetCode:** https://leetcode.com/problems/customers-who-never-order/
+- **Topic:** SQL, LEFT JOIN, NULL Filtering
+- **Language:** MySQL
+- **Status:** Solved Independently
+
+## 1. My Intuition
+
+I need to find customers who have never placed an order.
+
+The Customers table contains all customers, whereas the Orders table contains customers who have placed orders.
+
+Therefore, I need to identify customers who exist in Customers but do not have a matching record in Orders.
+
+## 2. My Approach
+
+Used LEFT JOIN.
+
+1. Start with the Customers table.
+2. Perform a LEFT JOIN with the Orders table.
+3. Match records using:
+
+   `Customers.id = Orders.customerId`
+
+4. Customers without matching orders will have NULL values for the Orders columns.
+5. Filter those records using:
+
+   `WHERE o.customerId IS NULL`
+
+6. Return the customer names with the required alias `Customers`.
+
+## 3. Where I Got Stuck / My Mistake
+
+No major mistake. Independently derived the LEFT JOIN and NULL filtering approach.
+
+## 4. What Clicked
+
+- LEFT JOIN preserves every record from the left table.
+- Matching records from the right table are included.
+- When no matching record exists, right-table columns contain NULL.
+- `IS NULL` helps identify unmatched records.
+- This is a common SQL pattern for finding records that do not have a corresponding entry in another table.
+
+## 5. Final Submitted Code
+
+    SELECT name AS Customers
+    FROM Customers c
+    LEFT JOIN Orders o
+    ON c.id = o.customerId
+    WHERE o.customerId IS NULL;
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** Depends on the database execution plan, table sizes, and available indexes. With suitable indexes, the join can be efficient.
+- **Space Complexity:** Depends on the database execution plan and intermediate results.
+
+## 7. Revision Notes
+
+- LEFT JOIN → Keeps all rows from the left table.
+- Unmatched right-side records → NULL.
+- IS NULL → Filters unmatched records.
+- Common use case → Find records in one table that do not exist in another.
