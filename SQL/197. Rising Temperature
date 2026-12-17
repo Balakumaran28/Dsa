@@ -1,0 +1,56 @@
+# 197. Rising Temperature
+
+- **LeetCode:** https://leetcode.com/problems/rising-temperature/
+- **Topic:** SQL, Self Join, Date Functions
+- **Language:** PostgreSQL
+- **Status:** Solved
+
+## 1. My Intuition
+
+I need to find the days when the temperature is higher than the previous calendar day's temperature.
+
+To do this, I can compare two records from the same Weather table:
+- One record represents the current day.
+- Another record represents the previous day.
+
+## 2. My Approach
+
+1. Use a self-join on the Weather table with aliases `a` and `b`.
+2. Match the current date with the previous date using `INTERVAL '1 day'`.
+3. Compare the temperatures of both records.
+4. Return the ID when the current day's temperature is higher.
+
+## 3. Where I Got Stuck / My Mistake
+
+No major mistake. I initially needed to understand how to compare consecutive dates using SQL.
+
+The important part is using PostgreSQL's `INTERVAL '1 day'` to identify the previous calendar day.
+
+## 4. What Clicked
+
+- A self-join allows us to compare records within the same table.
+- Table aliases help distinguish the current and previous day's records.
+- `INTERVAL '1 day'` helps perform date arithmetic.
+- The `WHERE` condition filters records where today's temperature is higher.
+- `LEFT JOIN` is valid because unmatched previous-day records have NULL temperatures and are excluded by the comparison.
+
+## 5. Final Submitted Code
+
+    SELECT a.id
+    FROM Weather AS a
+    LEFT JOIN Weather AS b
+    ON a.recordDate = b.recordDate + INTERVAL '1 day'
+    WHERE a.temperature > b.temperature;
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** Depends on the database execution plan, indexes, and join strategy.
+- **Space Complexity:** Depends on the database's internal execution strategy.
+
+## 7. Revision Notes
+
+- Self Join: Joining a table with itself.
+- Use aliases to distinguish records.
+- PostgreSQL date arithmetic: `date + INTERVAL '1 day'`.
+- Compare consecutive dates rather than assuming IDs are sequential.
+- Remember that `NULL` comparisons do not evaluate to TRUE.
