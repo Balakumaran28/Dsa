@@ -1,0 +1,99 @@
+# Bellman-Ford Algorithm
+
+- **Platform:** GeeksforGeeks
+- **Topic:** Graphs, Shortest Path, Bellman-Ford
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+I need to find the shortest distance from a given source vertex to every other vertex.
+
+Unlike Dijkstra's algorithm, Bellman-Ford can handle negative edge weights.
+
+## 2. My Approach
+
+1. Initialize all distances to infinity (`100000000`).
+2. Set the source vertex distance to `0`.
+3. Relax every edge `V-1` times.
+4. For every edge `(u, v, w)`, check whether `dist[u] + w < dist[v]`.
+5. If true, update `dist[v]`.
+6. Perform one additional iteration to detect a reachable negative-weight cycle.
+7. If any edge can still be relaxed, return `[-1]`.
+8. Otherwise, return the distance array as an ArrayList.
+
+## 3. Where I Got Stuck / My Mistake
+
+I initially found it confusing how the algorithm determines the starting vertex.
+
+The source vertex is explicitly provided as `src`. Therefore, `dist[src] = 0` establishes the starting point.
+
+I also needed to understand how an edge list represents the same graph information as an adjacency matrix.
+
+## 4. What Clicked
+
+- `src` determines where the journey begins.
+- Each edge contains `[u, v, w]`, representing a directed edge from `u` to `v` with weight `w`.
+- Relaxation checks whether travelling through `u` gives a shorter distance to `v`.
+- After `V-1` iterations, an additional relaxation check detects reachable negative-weight cycles.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public ArrayList<Integer> bellmanFord(int V, int[][] edges, int src) {
+
+            int[] dist = new int[V];
+            Arrays.fill(dist, 100000000);
+
+            dist[src] = 0;
+
+            for (int i = 0; i < V - 1; i++) {
+                for (int[] edge : edges) {
+
+                    int u = edge[0];
+                    int v = edge[1];
+                    int w = edge[2];
+
+                    if (dist[u] != 100000000 &&
+                        dist[u] + w < dist[v]) {
+
+                        dist[v] = dist[u] + w;
+                    }
+                }
+            }
+
+            for (int[] edge : edges) {
+
+                int u = edge[0];
+                int v = edge[1];
+                int w = edge[2];
+
+                if (dist[u] != 100000000 &&
+                    dist[u] + w < dist[v]) {
+
+                    return new ArrayList<>(Arrays.asList(-1));
+                }
+            }
+
+            ArrayList<Integer> ans = new ArrayList<>();
+
+            for (int d : dist) {
+                ans.add(d);
+            }
+
+            return ans;
+        }
+    }
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** O(V × E)
+- **Space Complexity:** O(V)
+
+## 7. Revision Notes
+
+- Bellman-Ford supports negative edge weights.
+- Dijkstra does not support negative edge weights.
+- Relax all edges V-1 times.
+- One extra iteration checks for a reachable negative-weight cycle.
+- Always skip relaxation when the source distance is infinity.
