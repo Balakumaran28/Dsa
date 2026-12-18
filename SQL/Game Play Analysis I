@@ -1,0 +1,49 @@
+# Game Play Analysis I
+
+- **LeetCode:** https://leetcode.com/problems/game-play-analysis-i/
+- **Topic:** SQL, GROUP BY, Aggregate Functions
+- **Language:** MySQL
+- **Status:** Solved
+
+## 1. My Intuition
+
+I need to find the first login date for every player.
+
+Since a player can have multiple login records, I need to group records by player and find the earliest date.
+
+## 2. My Approach
+
+1. Use `GROUP BY player_id` to group all records belonging to the same player.
+2. Use `MIN(event_date)` to find the earliest login date in each group.
+3. Use `AS first_login` to give the output column its required name.
+
+## 3. Where I Got Stuck / My Mistake
+
+No major mistake. I independently identified that grouping and finding the minimum date would solve the problem.
+
+## 4. What Clicked
+
+- `GROUP BY` creates separate groups for each player.
+- `MIN()` returns the smallest date in each group.
+- Aggregate functions can be used with `GROUP BY` to summarize records.
+
+## 5. Final Submitted Code
+
+    SELECT player_id,
+           MIN(event_date) AS first_login
+    FROM Activity
+    GROUP BY player_id;
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** Depends on the database execution plan and available indexes; conceptually, the query processes and groups the Activity records.
+- **Space Complexity:** Depends on the database's grouping and aggregation implementation.
+
+## 7. Revision Notes
+
+- `GROUP BY` groups rows with the same column value.
+- `MIN()` returns the smallest value.
+- `MAX()` returns the largest value.
+- `COUNT()` counts rows.
+- `SUM()` calculates the total.
+- `AVG()` calculates the average.
