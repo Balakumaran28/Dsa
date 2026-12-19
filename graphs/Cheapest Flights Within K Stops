@@ -1,0 +1,87 @@
+# Cheapest Flights Within K Stops
+
+- **LeetCode:** https://leetcode.com/problems/cheapest-flights-within-k-stops/
+- **Topic:** Graphs, Bellman-Ford, Shortest Path
+- **Language:** Java
+- **Status:** Solved
+
+## 1. My Intuition
+
+Initially, I implemented Dijkstra's algorithm and passed 40 test cases.
+
+However, one test case failed because I was considering only the minimum distance (relaxation), not the maximum number of flights allowed.
+
+I then decided to use the Bellman-Ford algorithm because this problem has a restriction on the number of flights.
+
+## 2. My Approach
+
+1. Initialize the distance array with `Integer.MAX_VALUE`.
+2. Set the source distance to `0`.
+3. Run the relaxation process `K+1` times because K stops allow at most K+1 flights.
+4. In every iteration, create a temporary copy of the distance array.
+5. Relax each flight using the previous iteration's distance array.
+6. Update the temporary array with the cheaper cost.
+7. After each iteration, assign the temporary array back to the distance array.
+8. Return `-1` if the destination is unreachable; otherwise, return its minimum cost.
+
+## 3. Where I Got Stuck / My Mistake
+
+My initial Dijkstra implementation passed 40 test cases but failed one because I was not properly considering the number of flights.
+
+My first Bellman-Ford implementation also had two mistakes:
+
+- I used `i < k` instead of `i <= k`, resulting in only K iterations instead of K+1.
+- I updated the distance array directly, allowing multiple flights to be considered within one iteration.
+
+## 4. What Clicked
+
+- K stops mean at most K+1 flights.
+- Each iteration should allow one additional flight.
+- A temporary distance array prevents updates from the current iteration from being reused immediately.
+- This is a modified Bellman-Ford approach where the iteration count is based on the flight restriction rather than the number of vertices.
+
+## 5. Final Submitted Code
+
+    class Solution {
+        public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+
+            int[] dist = new int[n];
+            Arrays.fill(dist, Integer.MAX_VALUE);
+            dist[src] = 0;
+
+            for (int i = 0; i <= k; i++) {
+
+                int[] temp = dist.clone();
+
+                for (int[] routes : flights) {
+
+                    int curr = routes[0];
+                    int next = routes[1];
+                    int w = routes[2];
+
+                    if (dist[curr] != Integer.MAX_VALUE &&
+                        dist[curr] + w < temp[next]) {
+
+                        temp[next] = dist[curr] + w;
+                    }
+                }
+
+                dist = temp;
+            }
+
+            return dist[dst] == Integer.MAX_VALUE ? -1 : dist[dst];
+        }
+    }
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** O(K × E), where E is the number of flights.
+- **Space Complexity:** O(V), for the distance and temporary arrays.
+
+## 7. Revision Notes
+
+- K stops = K+1 flights.
+- Use K+1 relaxation iterations.
+- Use a temporary array to prevent multiple flights from being counted in one iteration.
+- Standard Bellman-Ford uses V-1 iterations.
+- This problem uses K+1 iterations because of the flight constraint.
