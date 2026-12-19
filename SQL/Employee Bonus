@@ -1,0 +1,51 @@
+# Employee Bonus
+
+- **LeetCode:** https://leetcode.com/problems/employee-bonus/
+- **Topic:** SQL, LEFT JOIN, NULL Handling
+- **Language:** MySQL
+- **Status:** Solved
+
+## 1. My Intuition
+
+I need to retrieve the names of employees whose bonus is less than 1000 or who do not have a bonus assigned.
+
+Since some employees may not have a matching record in the Bonus table, I need to use a LEFT JOIN.
+
+## 2. My Approach
+
+1. Select the employee name from the Employee table.
+2. Use LEFT JOIN to connect Employee and Bonus tables.
+3. Match records using `empId`.
+4. Filter employees whose bonus is NULL or less than 1000.
+5. Return the employee name and bonus.
+
+## 3. Where I Got Stuck / My Mistake
+
+No major mistake. I independently identified that LEFT JOIN was required to retain employees without matching bonus records.
+
+## 4. What Clicked
+
+- LEFT JOIN preserves all records from the left table.
+- If no matching record exists in the right table, its columns contain NULL.
+- `IS NULL` identifies missing matching records.
+- `OR` combines multiple filtering conditions.
+
+## 5. Final Submitted Code
+
+    SELECT a.name AS name, b.bonus AS bonus
+    FROM Employee a
+    LEFT JOIN Bonus b
+    ON a.empId = b.empId
+    WHERE b.bonus IS NULL OR b.bonus < 1000;
+
+## 6. Complexity Analysis
+
+- **Time Complexity:** Depends on the database execution plan and indexes; conceptually, the query joins the Employee and Bonus records.
+- **Space Complexity:** Depends on the database's join implementation.
+
+## 7. Revision Notes
+
+- LEFT JOIN retains all rows from the left table.
+- INNER JOIN returns only matching rows.
+- Use `IS NULL` instead of `= NULL`.
+- LEFT JOIN + IS NULL is a common pattern for identifying missing matching records.
