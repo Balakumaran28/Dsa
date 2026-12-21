@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 73 |
-| **Java Solutions** | 67 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 5 |
+| **Total Problems Tracked** | 75 |
+| **Java Solutions** | 68 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 6 |
 | **C Solutions** | 1 |
 
 ---
@@ -43,6 +43,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 990 | Satisfiability of Equality Equations | [LeetCode #990](https://leetcode.com/problems/satisfiability-of-equality-equations/) | Graphs, Disjoint Set Union (DSU), Union-Find | Java | [Notes](graphs/990.%20Satisfiability%20of%20Equality%20Equations) | Solved |
 | 1020 | Number of Enclaves | [LeetCode #1020](https://leetcode.com/problems/number-of-enclaves/) | Graph, Matrix, DFS | Java | [Notes](graphs/1020.%20Number%20of%20Enclaves) | Solved |
 | 1091 | Shortest Path in Binary Matrix | [LeetCode #1091](https://leetcode.com/problems/shortest-path-in-binary-matrix/) | Graphs, BFS, Bidirectional BFS, Shortest Path | Java | [Notes](graphs/1091.%20Shortest%20Path%20in%20Binary%20Matrix) | Learning |
+| 1129 | Shortest Path with Alternating Colors | [LeetCode #1129](https://leetcode.com/problems/shortest-path-with-alternating-colors/) | Graphs, BFS, Multi-State BFS, Shortest Path | Java | [Notes](graphs/Shortest%20Path%20with%20Alternating%20Colors.md) | Solved |
 | 1162 | As Far from Land as Possible | [LeetCode #1162](https://leetcode.com/problems/as-far-from-land-as-possible/) | Graphs, BFS, Multi-Source BFS, Matrix | Java | [Notes](graphs/1162.%20As%20Far%20from%20Land%20as%20Possible) | Solved |
 | 1202 | Smallest String With Swaps | [LeetCode #1202](https://leetcode.com/problems/smallest-string-with-swaps/) | Graphs, Disjoint Set Union (DSU), Union-Find, Sorting | Java | [Notes](graphs/1202.%20Smallest%20String%20With%20Swaps) | Solved |
 | 1319 | Number of Operations to Make Network Connected | [LeetCode #1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Graphs, Disjoint Set Union (Union-Find) | Java | [Notes](graphs/1319-number-of-operations-to-make-network-connected.md) | Accepted |
@@ -70,6 +71,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 511 | Game Play Analysis I | [LeetCode #511](https://leetcode.com/problems/game-play-analysis-i/) | SQL, GROUP BY, Aggregate Functions | MySQL | [Notes](SQL/Game%20Play%20Analysis%20I) | Solved |
 | 577 | Employee Bonus | [LeetCode #577](https://leetcode.com/problems/employee-bonus/) | SQL, LEFT JOIN, NULL Handling | MySQL | [Notes](SQL/Employee%20Bonus) | Solved |
 | 584 | Find Customer Referee | [LeetCode #584](https://leetcode.com/problems/find-customer-referee/) | SQL, WHERE Clause, NULL Handling, Comparison Operators | MySQL | [Notes](SQL/Find%20Customer%20Referee.md) | Solved |
+| 586 | Customer Placing the Largest Number of Orders | [LeetCode #586](https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/) | SQL, GROUP BY, Aggregate Functions, ORDER BY, LIMIT | MySQL | [Notes](SQL/Customer%20Placing%20the%20Largest%20Number%20of%20Orders.md) | Solved |
 
 ### Linked List
 
@@ -133,6 +135,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 ├── SQL/
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
+│   ├── Customer Placing the Largest Number of Orders.md
 │   ├── Employee Bonus
 │   ├── Find Customer Referee.md
 │   └── Game Play Analysis I
@@ -177,6 +180,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Flood Fill
 │   ├── Minimum Time to Visit Disappearing Nodes.md
 │   ├── Reconstruct the Tree
+│   ├── Shortest Path with Alternating Colors.md
 │   └── Undirected Graph Cycle Detection
 ├── hashing/
 │   └── 5-hashing-four-sum.md
