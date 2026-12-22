@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 75 |
-| **Java Solutions** | 68 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 6 |
+| **Total Problems Tracked** | 78 |
+| **Java Solutions** | 70 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 7 |
 | **C Solutions** | 1 |
 
 ---
@@ -47,6 +47,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 1162 | As Far from Land as Possible | [LeetCode #1162](https://leetcode.com/problems/as-far-from-land-as-possible/) | Graphs, BFS, Multi-Source BFS, Matrix | Java | [Notes](graphs/1162.%20As%20Far%20from%20Land%20as%20Possible) | Solved |
 | 1202 | Smallest String With Swaps | [LeetCode #1202](https://leetcode.com/problems/smallest-string-with-swaps/) | Graphs, Disjoint Set Union (DSU), Union-Find, Sorting | Java | [Notes](graphs/1202.%20Smallest%20String%20With%20Swaps) | Solved |
 | 1319 | Number of Operations to Make Network Connected | [LeetCode #1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Graphs, Disjoint Set Union (Union-Find) | Java | [Notes](graphs/1319-number-of-operations-to-make-network-connected.md) | Accepted |
+| 1334 | Find the City With the Smallest Number of Neighbors at a Threshold Distance | [LeetCode #1334](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) | Graph, Floyd-Warshall, All-Pairs Shortest Path | Java | [Notes](graphs/Find%20the%20City%20With%20the%20Smallest%20Number%20of%20Neighbors%20at%20a%20Threshold%20Distance.md) | Solved |
 | 1345 | Jump Game IV | [LeetCode #1345](https://leetcode.com/problems/jump-game-iv/) | Graphs, BFS, Shortest Path | Java | [Notes](graphs/1345.%20Jump%20Game%20IV) | Solved |
 | 1376 | Time Needed to Inform All Employees | [LeetCode #1376](https://leetcode.com/problems/time-needed-to-inform-all-employees/) | Graph, Tree, BFS, Level Order Traversal | Java | [Notes](graphs/1376.%20Time%20Needed%20to%20Inform%20All%20Employees) | Solved |
 | 1462 | Course Schedule IV | [LeetCode #1462](https://leetcode.com/problems/course-schedule-iv/) | Graph, DFS, Reachability, Transitive Closure | Java | [Notes](graphs/1462.%20Course%20Schedule%20IV) | Solved |
@@ -59,6 +60,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 3112 | Minimum Time to Visit Disappearing Nodes | [LeetCode #3112](https://leetcode.com/problems/minimum-time-to-visit-disappearing-nodes/) | Graphs, Dijkstra's Algorithm, Shortest Path, Priority Queue | Java | [Notes](graphs/Minimum%20Time%20to%20Visit%20Disappearing%20Nodes.md) | Solved |
 | GFG | Bellman-Ford Algorithm | GeeksforGeeks | Graphs, Shortest Path, Bellman-Ford | Java | [Notes](graphs/Bellman-Ford%20Algorithm) | Solved |
 | GFG | Directed Graph Cycle | GeeksforGeeks | Graph, DFS, Directed Graph Cycle Detection | Java | [Notes](graphs/Directed%20Graph%20Cycle) | Solved |
+| GFG | Floyd Warshall | GeeksforGeeks | Graph, Dynamic Programming, All-Pairs Shortest Path | Java | [Notes](graphs/Floyd%20Warshall.md) | Solved |
 | GFG | Undirected Graph Cycle Detection | GeeksforGeeks | Graphs, Disjoint Set Union (DSU), Union-Find | Java | [Notes](graphs/Undirected%20Graph%20Cycle%20Detection) | Practiced |
 | Tree | Reconstruct the Tree | Coding Problem | Binary Tree, Level Order Traversal, Tree Construction | C | [Notes](graphs/Reconstruct%20the%20Tree) | Solved |
 
@@ -72,6 +74,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 577 | Employee Bonus | [LeetCode #577](https://leetcode.com/problems/employee-bonus/) | SQL, LEFT JOIN, NULL Handling | MySQL | [Notes](SQL/Employee%20Bonus) | Solved |
 | 584 | Find Customer Referee | [LeetCode #584](https://leetcode.com/problems/find-customer-referee/) | SQL, WHERE Clause, NULL Handling, Comparison Operators | MySQL | [Notes](SQL/Find%20Customer%20Referee.md) | Solved |
 | 586 | Customer Placing the Largest Number of Orders | [LeetCode #586](https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/) | SQL, GROUP BY, Aggregate Functions, ORDER BY, LIMIT | MySQL | [Notes](SQL/Customer%20Placing%20the%20Largest%20Number%20of%20Orders.md) | Solved |
+| 595 | Big Countries | [LeetCode #595](https://leetcode.com/problems/big-countries/) | SQL, Filtering, WHERE Clause | PostgreSQL | [Notes](SQL/Big%20Countries.md) | Solved |
 
 ### Linked List
 
@@ -135,6 +138,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 ├── SQL/
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
+│   ├── Big Countries.md
 │   ├── Customer Placing the Largest Number of Orders.md
 │   ├── Employee Bonus
 │   ├── Find Customer Referee.md
@@ -177,7 +181,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Bellman-Ford Algorithm
 │   ├── Cheapest Flights Within K Stops
 │   ├── Directed Graph Cycle
+│   ├── Find the City With the Smallest Number of Neighbors at a Threshold Distance.md
 │   ├── Flood Fill
+│   ├── Floyd Warshall.md
 │   ├── Minimum Time to Visit Disappearing Nodes.md
 │   ├── Reconstruct the Tree
 │   ├── Shortest Path with Alternating Colors.md
