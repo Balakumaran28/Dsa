@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 78 |
+| **Total Problems Tracked** | 79 |
 | **Java Solutions** | 70 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 7 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 8 |
 | **C Solutions** | 1 |
 
 ---
@@ -75,6 +75,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 584 | Find Customer Referee | [LeetCode #584](https://leetcode.com/problems/find-customer-referee/) | SQL, WHERE Clause, NULL Handling, Comparison Operators | MySQL | [Notes](SQL/Find%20Customer%20Referee.md) | Solved |
 | 586 | Customer Placing the Largest Number of Orders | [LeetCode #586](https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/) | SQL, GROUP BY, Aggregate Functions, ORDER BY, LIMIT | MySQL | [Notes](SQL/Customer%20Placing%20the%20Largest%20Number%20of%20Orders.md) | Solved |
 | 595 | Big Countries | [LeetCode #595](https://leetcode.com/problems/big-countries/) | SQL, Filtering, WHERE Clause | PostgreSQL | [Notes](SQL/Big%20Countries.md) | Solved |
+| 596 | Classes With at Least 5 Students | [LeetCode #596](https://leetcode.com/problems/classes-more-than-5-students/) | SQL, GROUP BY, HAVING, Aggregate Functions | PostgreSQL | [Notes](SQL/Classes%20With%20at%20Least%205%20Students.md) | Solved |
 
 ### Linked List
 
@@ -139,6 +140,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── Big Countries.md
+│   ├── Classes With at Least 5 Students.md
 │   ├── Customer Placing the Largest Number of Orders.md
 │   ├── Employee Bonus
 │   ├── Find Customer Referee.md
