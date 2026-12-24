@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 79 |
-| **Java Solutions** | 70 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 8 |
+| **Total Problems Tracked** | 81 |
+| **Java Solutions** | 71 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 9 |
 | **C Solutions** | 1 |
 
 ---
@@ -61,6 +61,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | GFG | Bellman-Ford Algorithm | GeeksforGeeks | Graphs, Shortest Path, Bellman-Ford | Java | [Notes](graphs/Bellman-Ford%20Algorithm) | Solved |
 | GFG | Directed Graph Cycle | GeeksforGeeks | Graph, DFS, Directed Graph Cycle Detection | Java | [Notes](graphs/Directed%20Graph%20Cycle) | Solved |
 | GFG | Floyd Warshall | GeeksforGeeks | Graph, Dynamic Programming, All-Pairs Shortest Path | Java | [Notes](graphs/Floyd%20Warshall.md) | Solved |
+| GFG | Minimum Spanning Tree using Prim's Algorithm | GeeksforGeeks | Graph, Greedy, Minimum Spanning Tree, Priority Queue | Java | [Notes](graphs/Minimum%20Spanning%20Tree%20using%20Prim's%20Algorithm.md) | Solved |
 | GFG | Undirected Graph Cycle Detection | GeeksforGeeks | Graphs, Disjoint Set Union (DSU), Union-Find | Java | [Notes](graphs/Undirected%20Graph%20Cycle%20Detection) | Practiced |
 | Tree | Reconstruct the Tree | Coding Problem | Binary Tree, Level Order Traversal, Tree Construction | C | [Notes](graphs/Reconstruct%20the%20Tree) | Solved |
 
@@ -76,6 +77,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 586 | Customer Placing the Largest Number of Orders | [LeetCode #586](https://leetcode.com/problems/customer-placing-the-largest-number-of-orders/) | SQL, GROUP BY, Aggregate Functions, ORDER BY, LIMIT | MySQL | [Notes](SQL/Customer%20Placing%20the%20Largest%20Number%20of%20Orders.md) | Solved |
 | 595 | Big Countries | [LeetCode #595](https://leetcode.com/problems/big-countries/) | SQL, Filtering, WHERE Clause | PostgreSQL | [Notes](SQL/Big%20Countries.md) | Solved |
 | 596 | Classes With at Least 5 Students | [LeetCode #596](https://leetcode.com/problems/classes-more-than-5-students/) | SQL, GROUP BY, HAVING, Aggregate Functions | PostgreSQL | [Notes](SQL/Classes%20With%20at%20Least%205%20Students.md) | Solved |
+| 610 | Triangle Judgement | [LeetCode #610](https://leetcode.com/problems/triangle-judgement/) | SQL, CASE WHEN, Conditional Logic | PostgreSQL | [Notes](SQL/Triangle%20Judgement.md) | Solved |
 
 ### Linked List
 
@@ -144,7 +146,8 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Customer Placing the Largest Number of Orders.md
 │   ├── Employee Bonus
 │   ├── Find Customer Referee.md
-│   └── Game Play Analysis I
+│   ├── Game Play Analysis I
+│   └── Triangle Judgement.md
 ├── bit-manipulation/
 │   └── binary-digit-score.md
 ├── graphs/
@@ -186,6 +189,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Find the City With the Smallest Number of Neighbors at a Threshold Distance.md
 │   ├── Flood Fill
 │   ├── Floyd Warshall.md
+│   ├── Minimum Spanning Tree using Prim's Algorithm.md
 │   ├── Minimum Time to Visit Disappearing Nodes.md
 │   ├── Reconstruct the Tree
 │   ├── Shortest Path with Alternating Colors.md
