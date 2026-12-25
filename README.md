@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 81 |
-| **Java Solutions** | 71 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 9 |
+| **Total Problems Tracked** | 83 |
+| **Java Solutions** | 72 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 10 |
 | **C Solutions** | 1 |
 
 ---
@@ -52,6 +52,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 1376 | Time Needed to Inform All Employees | [LeetCode #1376](https://leetcode.com/problems/time-needed-to-inform-all-employees/) | Graph, Tree, BFS, Level Order Traversal | Java | [Notes](graphs/1376.%20Time%20Needed%20to%20Inform%20All%20Employees) | Solved |
 | 1462 | Course Schedule IV | [LeetCode #1462](https://leetcode.com/problems/course-schedule-iv/) | Graph, DFS, Reachability, Transitive Closure | Java | [Notes](graphs/1462.%20Course%20Schedule%20IV) | Solved |
 | 1514 | Path with Maximum Probability | [LeetCode #1514](https://leetcode.com/problems/path-with-maximum-probability/) | Graph, Modified Dijkstra's Algorithm, Priority Queue, Maximum Probability | Java | [Notes](graphs/1514.%20Path%20with%20Maximum%20Probability) | Solved |
+| 1584 | Min Cost to Connect All Points | [LeetCode #1584](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Graph, Minimum Spanning Tree, Prim's Algorithm, Priority Queue | Java | [Notes](graphs/Min%20Cost%20to%20Connect%20All%20Points.md) | Solved |
 | 1765 | Map of Highest Peak | [LeetCode #1765](https://leetcode.com/problems/map-of-highest-peak/) | Graph, Matrix, Multi-Source BFS | Java | [Notes](graphs/1765.%20Map%20of%20Highest%20Peak) | Solved |
 | 1926 | Nearest Exit from Entrance in Maze | [LeetCode #1926](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/) | Graphs, BFS, Shortest Path, Grid Traversal | Java | [Notes](graphs/1926.%20Nearest%20Exit%20from%20Entrance%20in%20Maze) | Solved |
 | 2115 | Find All Possible Recipes from Given Supplies | [LeetCode #2115](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/) | Graph, Topological Sort, BFS, Kahn's Algorithm, HashMap | Java | [Notes](graphs/2115.%20Find%20All%20Possible%20Recipes%20from%20Given%20Supplies) | Solved |
@@ -78,6 +79,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 595 | Big Countries | [LeetCode #595](https://leetcode.com/problems/big-countries/) | SQL, Filtering, WHERE Clause | PostgreSQL | [Notes](SQL/Big%20Countries.md) | Solved |
 | 596 | Classes With at Least 5 Students | [LeetCode #596](https://leetcode.com/problems/classes-more-than-5-students/) | SQL, GROUP BY, HAVING, Aggregate Functions | PostgreSQL | [Notes](SQL/Classes%20With%20at%20Least%205%20Students.md) | Solved |
 | 610 | Triangle Judgement | [LeetCode #610](https://leetcode.com/problems/triangle-judgement/) | SQL, CASE WHEN, Conditional Logic | PostgreSQL | [Notes](SQL/Triangle%20Judgement.md) | Solved |
+| 619 | Biggest Single Number | [LeetCode #619](https://leetcode.com/problems/biggest-single-number/) | SQL, GROUP BY, HAVING, ORDER BY, LIMIT, CTE, COALESCE | PostgreSQL | [Notes](SQL/Biggest%20Single%20Number.md) | Solved |
 
 ### Linked List
 
@@ -142,6 +144,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── Big Countries.md
+│   ├── Biggest Single Number.md
 │   ├── Classes With at Least 5 Students.md
 │   ├── Customer Placing the Largest Number of Orders.md
 │   ├── Employee Bonus
@@ -189,6 +192,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Find the City With the Smallest Number of Neighbors at a Threshold Distance.md
 │   ├── Flood Fill
 │   ├── Floyd Warshall.md
+│   ├── Min Cost to Connect All Points.md
 │   ├── Minimum Spanning Tree using Prim's Algorithm.md
 │   ├── Minimum Time to Visit Disappearing Nodes.md
 │   ├── Reconstruct the Tree
