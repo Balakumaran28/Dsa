@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 83 |
-| **Java Solutions** | 72 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 10 |
+| **Total Problems Tracked** | 85 |
+| **Java Solutions** | 73 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 11 |
 | **C Solutions** | 1 |
 
 ---
@@ -80,6 +80,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 596 | Classes With at Least 5 Students | [LeetCode #596](https://leetcode.com/problems/classes-more-than-5-students/) | SQL, GROUP BY, HAVING, Aggregate Functions | PostgreSQL | [Notes](SQL/Classes%20With%20at%20Least%205%20Students.md) | Solved |
 | 610 | Triangle Judgement | [LeetCode #610](https://leetcode.com/problems/triangle-judgement/) | SQL, CASE WHEN, Conditional Logic | PostgreSQL | [Notes](SQL/Triangle%20Judgement.md) | Solved |
 | 619 | Biggest Single Number | [LeetCode #619](https://leetcode.com/problems/biggest-single-number/) | SQL, GROUP BY, HAVING, ORDER BY, LIMIT, CTE, COALESCE | PostgreSQL | [Notes](SQL/Biggest%20Single%20Number.md) | Solved |
+| 620 | Not Boring Movies | [LeetCode #620](https://leetcode.com/problems/not-boring-movies/) | SQL, WHERE Clause, Modulo Operator, ORDER BY | PostgreSQL | [Notes](SQL/Not%20Boring%20Movies.md) | Solved |
 
 ### Linked List
 
@@ -89,6 +90,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 6 | Cycle in a Linked List | [CodeChef](https://www.codechef.com/practice/course/amazon-interview-questions/AMAZONPREP/problems/PREP58) | Linked List, Fast and Slow Pointers, Floyd's Cycle Detection | Java | [Notes](linkedlist/6-cycle-in-a-linked-list.md) | Approach Understood |
 | 19 | Remove Nth Node From End of List | [LeetCode #19](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Linked List, Two Pointers | Java | [Notes](revision/Remove%20Nth%20Node%20From%20End%20of%20List) | Solved |
 | 24 | Swap Nodes in Pairs | [LeetCode #24](https://leetcode.com/problems/swap-nodes-in-pairs/description/) | Linked List, Two Pointers, Recursion | Java | [Notes](revision/24-swap-nodes-in-pairs.md) | Accepted |
+| 83 | Remove Duplicates from Sorted List | [LeetCode #83](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) | Linked List, Two Pointers | Java | [Notes](linkedlist/Remove%20Duplicates%20from%20Sorted%20List.md) | Solved |
 
 ### Contest
 
@@ -150,6 +152,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Employee Bonus
 │   ├── Find Customer Referee.md
 │   ├── Game Play Analysis I
+│   ├── Not Boring Movies.md
 │   └── Triangle Judgement.md
 ├── bit-manipulation/
 │   └── binary-digit-score.md
@@ -202,7 +205,8 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   └── 5-hashing-four-sum.md
 ├── linkedlist/
 │   ├── 4-reverse-a-linked-list.md
-│   └── 6-cycle-in-a-linked-list.md
+│   ├── 6-cycle-in-a-linked-list.md
+│   └── Remove Duplicates from Sorted List.md
 └── revision/
     ├── # 27. Remove Element
     ├── 100. Same Tree
