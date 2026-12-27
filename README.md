@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 85 |
-| **Java Solutions** | 73 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 11 |
+| **Total Problems Tracked** | 88 |
+| **Java Solutions** | 75 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 12 |
 | **C Solutions** | 1 |
 
 ---
@@ -81,6 +81,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 610 | Triangle Judgement | [LeetCode #610](https://leetcode.com/problems/triangle-judgement/) | SQL, CASE WHEN, Conditional Logic | PostgreSQL | [Notes](SQL/Triangle%20Judgement.md) | Solved |
 | 619 | Biggest Single Number | [LeetCode #619](https://leetcode.com/problems/biggest-single-number/) | SQL, GROUP BY, HAVING, ORDER BY, LIMIT, CTE, COALESCE | PostgreSQL | [Notes](SQL/Biggest%20Single%20Number.md) | Solved |
 | 620 | Not Boring Movies | [LeetCode #620](https://leetcode.com/problems/not-boring-movies/) | SQL, WHERE Clause, Modulo Operator, ORDER BY | PostgreSQL | [Notes](SQL/Not%20Boring%20Movies.md) | Solved |
+| 627 | Swap Sex of Employees | [LeetCode #627](https://leetcode.com/problems/swap-sex-of-employees/) | SQL, UPDATE, CASE WHEN | MySQL | [Notes](SQL/627.%20Swap%20Sex%20of%20Employees.md) | Solved |
 
 ### Linked List
 
@@ -100,11 +101,13 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | Contest | Count Pairs With Equal Digit Sum and Minimum Distance | LeetCode Contest | Arrays, HashMap, Digit Sum, Counting | Java | [Notes](Contest/Count%20Pairs%20With%20Equal%20Digit%20Sum%20and%20Minimum%20Distance) | Solved |
 | Contest | Longest Good Subsequence | LeetCode Contest | Arrays, Mathematics, Greedy Observation | Java | [Notes](Contest/Longest%20Good%20Subsequence) | Solved |
 
-### Hashing / Arrays
+### Arrays & Hashing
 
 | # | Problem Title | Problem Link | Topic | Language | Notes | Status |
 | :-: | :--- | :--- | :--- | :--- | :-: | :-: |
-| 5 | Hashing - Four Sum | [CodeChef](https://www.codechef.com/practice/course/amazon-interview-questions/AMAZONPREP/problems/PREP27) | Arrays, Sorting, HashMap, Four Sum | Java | [Notes](hashing/5-hashing-four-sum.md) | Debugging / Reference |
+| CodeChef | Array Rotation | [CodeChef](https://www.codechef.com/practice/course/accenture-interview-questions/ACCNTRE05/problems/DPNMAO18) | Arrays, Circular Rotation, Index Mapping | Java | [Notes](array/Array%20Rotation.md) | Solved |
+| CodeChef | Sum of Elements at Even Indices | [CodeChef](https://www.codechef.com/practice/course/hackwithinfy/HCKINFY8/problems/SAEVI) | Arrays, Conditional Traversal, Modulo | Java | [Notes](array/Sum%20of%20Elements%20at%20Even%20Indices.md) | Solved |
+| 5 | Hashing - Four Sum | [CodeChef](https://www.codechef.com/practice/course/amazon-interview-questions/AMAZONPREP/problems/PREP27) | Arrays, Sorting, HashMap, Four Sum | Java | [Notes](array/hashing/5-hashing-four-sum.md) | Debugging / Reference |
 
 ### Revision (Mixed Topics)
 
@@ -145,6 +148,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 ├── SQL/
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
+│   ├── 627. Swap Sex of Employees.md
 │   ├── Big Countries.md
 │   ├── Biggest Single Number.md
 │   ├── Classes With at Least 5 Students.md
@@ -154,6 +158,11 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Game Play Analysis I
 │   ├── Not Boring Movies.md
 │   └── Triangle Judgement.md
+├── array/
+│   ├── Array Rotation.md
+│   ├── Sum of Elements at Even Indices.md
+│   └── hashing/
+│       └── 5-hashing-four-sum.md
 ├── bit-manipulation/
 │   └── binary-digit-score.md
 ├── graphs/
@@ -201,8 +210,6 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Reconstruct the Tree
 │   ├── Shortest Path with Alternating Colors.md
 │   └── Undirected Graph Cycle Detection
-├── hashing/
-│   └── 5-hashing-four-sum.md
 ├── linkedlist/
 │   ├── 4-reverse-a-linked-list.md
 │   ├── 6-cycle-in-a-linked-list.md
