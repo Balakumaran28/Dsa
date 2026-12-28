@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 88 |
-| **Java Solutions** | 75 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 12 |
+| **Total Problems Tracked** | 91 |
+| **Java Solutions** | 77 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 13 |
 | **C Solutions** | 1 |
 
 ---
@@ -82,6 +82,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 619 | Biggest Single Number | [LeetCode #619](https://leetcode.com/problems/biggest-single-number/) | SQL, GROUP BY, HAVING, ORDER BY, LIMIT, CTE, COALESCE | PostgreSQL | [Notes](SQL/Biggest%20Single%20Number.md) | Solved |
 | 620 | Not Boring Movies | [LeetCode #620](https://leetcode.com/problems/not-boring-movies/) | SQL, WHERE Clause, Modulo Operator, ORDER BY | PostgreSQL | [Notes](SQL/Not%20Boring%20Movies.md) | Solved |
 | 627 | Swap Sex of Employees | [LeetCode #627](https://leetcode.com/problems/swap-sex-of-employees/) | SQL, UPDATE, CASE WHEN | MySQL | [Notes](SQL/627.%20Swap%20Sex%20of%20Employees.md) | Solved |
+| 1050 | Actors and Directors Who Cooperated At Least Three Times | [LeetCode #1050](https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/) | SQL, GROUP BY, HAVING, Aggregate Functions | MySQL | [Notes](SQL/1050.%20Actors%20and%20Directors%20Who%20Cooperated%20At%20Least%20Three%20Times.md) | Solved |
 
 ### Linked List
 
@@ -108,6 +109,8 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | CodeChef | Array Rotation | [CodeChef](https://www.codechef.com/practice/course/accenture-interview-questions/ACCNTRE05/problems/DPNMAO18) | Arrays, Circular Rotation, Index Mapping | Java | [Notes](array/Array%20Rotation.md) | Solved |
 | CodeChef | Sum of Elements at Even Indices | [CodeChef](https://www.codechef.com/practice/course/hackwithinfy/HCKINFY8/problems/SAEVI) | Arrays, Conditional Traversal, Modulo | Java | [Notes](array/Sum%20of%20Elements%20at%20Even%20Indices.md) | Solved |
 | 5 | Hashing - Four Sum | [CodeChef](https://www.codechef.com/practice/course/amazon-interview-questions/AMAZONPREP/problems/PREP27) | Arrays, Sorting, HashMap, Four Sum | Java | [Notes](array/hashing/5-hashing-four-sum.md) | Debugging / Reference |
+| 717 | 1-bit and 2-bit Characters | [LeetCode #717](https://leetcode.com/problems/1-bit-and-2-bit-characters/) | Arrays, Greedy, Simulation | Java | [Notes](array/717.%201-bit%20and%202-bit%20Characters.md) | Solved |
+| 1920 | Build Array from Permutation | [LeetCode #1920](https://leetcode.com/problems/build-array-from-permutation/) | Arrays, Permutations, In-place Encoding | Java | [Notes](array/1920.%20Build%20Array%20from%20Permutation.md) | Solved |
 
 ### Revision (Mixed Topics)
 
@@ -146,6 +149,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Count Pairs With Equal Digit Sum and Minimum Distance
 │   └── Longest Good Subsequence
 ├── SQL/
+│   ├── 1050. Actors and Directors Who Cooperated At Least Three Times.md
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── 627. Swap Sex of Employees.md
@@ -159,6 +163,8 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Not Boring Movies.md
 │   └── Triangle Judgement.md
 ├── array/
+│   ├── 1920. Build Array from Permutation.md
+│   ├── 717. 1-bit and 2-bit Characters.md
 │   ├── Array Rotation.md
 │   ├── Sum of Elements at Even Indices.md
 │   └── hashing/
