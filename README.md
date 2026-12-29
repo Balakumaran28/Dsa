@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 91 |
-| **Java Solutions** | 77 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 13 |
+| **Total Problems Tracked** | 95 |
+| **Java Solutions** | 80 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 14 |
 | **C Solutions** | 1 |
 
 ---
@@ -83,6 +83,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 620 | Not Boring Movies | [LeetCode #620](https://leetcode.com/problems/not-boring-movies/) | SQL, WHERE Clause, Modulo Operator, ORDER BY | PostgreSQL | [Notes](SQL/Not%20Boring%20Movies.md) | Solved |
 | 627 | Swap Sex of Employees | [LeetCode #627](https://leetcode.com/problems/swap-sex-of-employees/) | SQL, UPDATE, CASE WHEN | MySQL | [Notes](SQL/627.%20Swap%20Sex%20of%20Employees.md) | Solved |
 | 1050 | Actors and Directors Who Cooperated At Least Three Times | [LeetCode #1050](https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/) | SQL, GROUP BY, HAVING, Aggregate Functions | MySQL | [Notes](SQL/1050.%20Actors%20and%20Directors%20Who%20Cooperated%20At%20Least%20Three%20Times.md) | Solved |
+| 1068 | Product Sales Analysis I | [LeetCode #1068](https://leetcode.com/problems/product-sales-analysis-i/) | SQL, INNER JOIN, Relational Databases | MySQL | [Notes](SQL/1068.%20Product%20Sales%20Analysis%20I.md) | Solved |
 
 ### Linked List
 
@@ -110,7 +111,10 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | CodeChef | Sum of Elements at Even Indices | [CodeChef](https://www.codechef.com/practice/course/hackwithinfy/HCKINFY8/problems/SAEVI) | Arrays, Conditional Traversal, Modulo | Java | [Notes](array/Sum%20of%20Elements%20at%20Even%20Indices.md) | Solved |
 | 5 | Hashing - Four Sum | [CodeChef](https://www.codechef.com/practice/course/amazon-interview-questions/AMAZONPREP/problems/PREP27) | Arrays, Sorting, HashMap, Four Sum | Java | [Notes](array/hashing/5-hashing-four-sum.md) | Debugging / Reference |
 | 717 | 1-bit and 2-bit Characters | [LeetCode #717](https://leetcode.com/problems/1-bit-and-2-bit-characters/) | Arrays, Greedy, Simulation | Java | [Notes](array/717.%201-bit%20and%202-bit%20Characters.md) | Solved |
+| 1437 | Check If All 1's Are at Least Length K Places Away | [LeetCode #1437](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/) | Arrays, Index Tracking, Greedy | Java | [Notes](array/1437.%20Check%20If%20All%201's%20Are%20at%20Least%20Length%20K%20Places%20Away.md) | Solved |
+| 1752 | Check if Array Is Sorted and Rotated | [LeetCode #1752](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) | Arrays, Circular Array, Rotation | Java | [Notes](array/1752.%20Check%20if%20Array%20Is%20Sorted%20and%20Rotated.md) | Solved |
 | 1920 | Build Array from Permutation | [LeetCode #1920](https://leetcode.com/problems/build-array-from-permutation/) | Arrays, Permutations, In-place Encoding | Java | [Notes](array/1920.%20Build%20Array%20from%20Permutation.md) | Solved |
+| 2303 | Calculate Amount Paid in Taxes | [LeetCode #2303](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) | Arrays, Simulation, Mathematics | Java | [Notes](array/2303.%20Calculate%20Amount%20Paid%20in%20Taxes.md) | Solved |
 
 ### Revision (Mixed Topics)
 
@@ -150,6 +154,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   └── Longest Good Subsequence
 ├── SQL/
 │   ├── 1050. Actors and Directors Who Cooperated At Least Three Times.md
+│   ├── 1068. Product Sales Analysis I.md
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── 627. Swap Sex of Employees.md
@@ -163,7 +168,10 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Not Boring Movies.md
 │   └── Triangle Judgement.md
 ├── array/
+│   ├── 1437. Check If All 1's Are at Least Length K Places Away.md
+│   ├── 1752. Check if Array Is Sorted and Rotated.md
 │   ├── 1920. Build Array from Permutation.md
+│   ├── 2303. Calculate Amount Paid in Taxes.md
 │   ├── 717. 1-bit and 2-bit Characters.md
 │   ├── Array Rotation.md
 │   ├── Sum of Elements at Even Indices.md
