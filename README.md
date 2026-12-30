@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 95 |
-| **Java Solutions** | 80 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 14 |
+| **Total Problems Tracked** | 100 |
+| **Java Solutions** | 84 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 15 |
 | **C Solutions** | 1 |
 
 ---
@@ -84,6 +84,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 627 | Swap Sex of Employees | [LeetCode #627](https://leetcode.com/problems/swap-sex-of-employees/) | SQL, UPDATE, CASE WHEN | MySQL | [Notes](SQL/627.%20Swap%20Sex%20of%20Employees.md) | Solved |
 | 1050 | Actors and Directors Who Cooperated At Least Three Times | [LeetCode #1050](https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times/) | SQL, GROUP BY, HAVING, Aggregate Functions | MySQL | [Notes](SQL/1050.%20Actors%20and%20Directors%20Who%20Cooperated%20At%20Least%20Three%20Times.md) | Solved |
 | 1068 | Product Sales Analysis I | [LeetCode #1068](https://leetcode.com/problems/product-sales-analysis-i/) | SQL, INNER JOIN, Relational Databases | MySQL | [Notes](SQL/1068.%20Product%20Sales%20Analysis%20I.md) | Solved |
+| 1148 | Article Views I | [LeetCode #1148](https://leetcode.com/problems/article-views-i/) | SQL, DISTINCT, WHERE, Filtering | MySQL | [Notes](SQL/1148.%20Article%20Views%20I.md) | Solved |
 
 ### Linked List
 
@@ -114,7 +115,11 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 1437 | Check If All 1's Are at Least Length K Places Away | [LeetCode #1437](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/) | Arrays, Index Tracking, Greedy | Java | [Notes](array/1437.%20Check%20If%20All%201's%20Are%20at%20Least%20Length%20K%20Places%20Away.md) | Solved |
 | 1752 | Check if Array Is Sorted and Rotated | [LeetCode #1752](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) | Arrays, Circular Array, Rotation | Java | [Notes](array/1752.%20Check%20if%20Array%20Is%20Sorted%20and%20Rotated.md) | Solved |
 | 1920 | Build Array from Permutation | [LeetCode #1920](https://leetcode.com/problems/build-array-from-permutation/) | Arrays, Permutations, In-place Encoding | Java | [Notes](array/1920.%20Build%20Array%20from%20Permutation.md) | Solved |
+| 1929 | Concatenation of Array | [LeetCode #1929](https://leetcode.com/problems/concatenation-of-array/) | Arrays, Simulation, Index Mapping | Java | [Notes](array/1929.%20Concatenation%20of%20Array.md) | Solved |
+| 2176 | Count Equal and Divisible Pairs in an Array | [LeetCode #2176](https://leetcode.com/problems/count-equal-and-divisible-pairs-in-an-array/) | Arrays, HashMap, ArrayList, Nested Loops | Java | [Notes](array/2176.%20Count%20Equal%20and%20Divisible%20Pairs%20in%20an%20Array.md) | Solved |
 | 2303 | Calculate Amount Paid in Taxes | [LeetCode #2303](https://leetcode.com/problems/calculate-amount-paid-in-taxes/) | Arrays, Simulation, Mathematics | Java | [Notes](array/2303.%20Calculate%20Amount%20Paid%20in%20Taxes.md) | Solved |
+| 3701 | Compute Alternating Sum | [LeetCode #3701](https://leetcode.com/problems/compute-alternating-sum/) | Arrays, Simulation, Modulo | Java | [Notes](array/3701.%20Compute%20Alternating%20Sum.md) | Solved |
+| 3925 | Concatenate Array With Reverse | [LeetCode #3925](https://leetcode.com/problems/concatenate-array-with-reverse/) | Arrays, Simulation, Index Mapping | Java | [Notes](array/3925.%20Concatenate%20Array%20With%20Reverse.md) | Solved |
 
 ### Revision (Mixed Topics)
 
@@ -155,6 +160,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 ├── SQL/
 │   ├── 1050. Actors and Directors Who Cooperated At Least Three Times.md
 │   ├── 1068. Product Sales Analysis I.md
+│   ├── 1148. Article Views I.md
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── 627. Swap Sex of Employees.md
@@ -171,7 +177,11 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── 1437. Check If All 1's Are at Least Length K Places Away.md
 │   ├── 1752. Check if Array Is Sorted and Rotated.md
 │   ├── 1920. Build Array from Permutation.md
+│   ├── 1929. Concatenation of Array.md
+│   ├── 2176. Count Equal and Divisible Pairs in an Array.md
 │   ├── 2303. Calculate Amount Paid in Taxes.md
+│   ├── 3701. Compute Alternating Sum.md
+│   ├── 3925. Concatenate Array With Reverse.md
 │   ├── 717. 1-bit and 2-bit Characters.md
 │   ├── Array Rotation.md
 │   ├── Sum of Elements at Even Indices.md
