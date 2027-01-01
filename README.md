@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 103 |
-| **Java Solutions** | 86 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 16 |
+| **Total Problems Tracked** | 106 |
+| **Java Solutions** | 88 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 17 |
 | **C Solutions** | 1 |
 
 ---
@@ -86,6 +86,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 1068 | Product Sales Analysis I | [LeetCode #1068](https://leetcode.com/problems/product-sales-analysis-i/) | SQL, INNER JOIN, Relational Databases | MySQL | [Notes](SQL/1068.%20Product%20Sales%20Analysis%20I.md) | Solved |
 | 1148 | Article Views I | [LeetCode #1148](https://leetcode.com/problems/article-views-i/) | SQL, DISTINCT, WHERE, Filtering | MySQL | [Notes](SQL/1148.%20Article%20Views%20I.md) | Solved |
 | 1179 | Reformat Department Table | [LeetCode #1179](https://leetcode.com/problems/reformat-department-table/) | SQL, Aggregate Functions, Conditional Aggregation | PostgreSQL | [Notes](SQL/1179.%20Reformat%20Department%20Table.md) | Solved |
+| 1378 | Replace Employee ID With The Unique Identifier | [LeetCode #1378](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | SQL, LEFT JOIN, COALESCE | PostgreSQL | [Notes](SQL/1378.%20Replace%20Employee%20ID%20With%20The%20Unique%20Identifier.md) | Solved |
 
 ### Linked List
 
@@ -113,6 +114,8 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | CodeChef | Sum of Elements at Even Indices | [CodeChef](https://www.codechef.com/practice/course/hackwithinfy/HCKINFY8/problems/SAEVI) | Arrays, Conditional Traversal, Modulo | Java | [Notes](array/Sum%20of%20Elements%20at%20Even%20Indices.md) | Solved |
 | 5 | Hashing - Four Sum | [CodeChef](https://www.codechef.com/practice/course/amazon-interview-questions/AMAZONPREP/problems/PREP27) | Arrays, Sorting, HashMap, Four Sum | Java | [Notes](array/hashing/5-hashing-four-sum.md) | Debugging / Reference |
 | 717 | 1-bit and 2-bit Characters | [LeetCode #717](https://leetcode.com/problems/1-bit-and-2-bit-characters/) | Arrays, Greedy, Simulation | Java | [Notes](array/717.%201-bit%20and%202-bit%20Characters.md) | Solved |
+| 1313 | Decompress Run-Length Encoded List | [LeetCode #1313](https://leetcode.com/problems/decompress-run-length-encoded-list/) | Arrays, ArrayList, Simulation | Java | [Notes](array/1313.%20Decompress%20Run-Length%20Encoded%20List.md) | Solved |
+| 1389 | Create Target Array in the Given Order | [LeetCode #1389](https://leetcode.com/problems/create-target-array-in-the-given-order/) | Arrays, ArrayList, Simulation, Insertion | Java | [Notes](array/1389.%20Create%20Target%20Array%20in%20the%20Given%20Order.md) | Solved |
 | 1437 | Check If All 1's Are at Least Length K Places Away | [LeetCode #1437](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/) | Arrays, Index Tracking, Greedy | Java | [Notes](array/1437.%20Check%20If%20All%201's%20Are%20at%20Least%20Length%20K%20Places%20Away.md) | Solved |
 | 1534 | Count Good Triplets | [LeetCode #1534](https://leetcode.com/problems/count-good-triplets/) | Arrays, Brute Force, Nested Loops | Java | [Notes](array/1534.%20Count%20Good%20Triplets.md) | Solved |
 | 1752 | Check if Array Is Sorted and Rotated | [LeetCode #1752](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) | Arrays, Circular Array, Rotation | Java | [Notes](array/1752.%20Check%20if%20Array%20Is%20Sorted%20and%20Rotated.md) | Solved |
@@ -165,6 +168,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── 1068. Product Sales Analysis I.md
 │   ├── 1148. Article Views I.md
 │   ├── 1179. Reformat Department Table.md
+│   ├── 1378. Replace Employee ID With The Unique Identifier.md
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── 627. Swap Sex of Employees.md
@@ -178,6 +182,8 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── Not Boring Movies.md
 │   └── Triangle Judgement.md
 ├── array/
+│   ├── 1313. Decompress Run-Length Encoded List.md
+│   ├── 1389. Create Target Array in the Given Order.md
 │   ├── 1437. Check If All 1's Are at Least Length K Places Away.md
 │   ├── 1534. Count Good Triplets.md
 │   ├── 1752. Check if Array Is Sorted and Rotated.md
