@@ -8,9 +8,9 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 
 | Metric | Count |
 | :--- | :--- |
-| **Total Problems Tracked** | 106 |
-| **Java Solutions** | 88 |
-| **SQL Solutions (MySQL / PostgreSQL)** | 17 |
+| **Total Problems Tracked** | 108 |
+| **Java Solutions** | 89 |
+| **SQL Solutions (MySQL / PostgreSQL)** | 18 |
 | **C Solutions** | 1 |
 
 ---
@@ -87,6 +87,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 1148 | Article Views I | [LeetCode #1148](https://leetcode.com/problems/article-views-i/) | SQL, DISTINCT, WHERE, Filtering | MySQL | [Notes](SQL/1148.%20Article%20Views%20I.md) | Solved |
 | 1179 | Reformat Department Table | [LeetCode #1179](https://leetcode.com/problems/reformat-department-table/) | SQL, Aggregate Functions, Conditional Aggregation | PostgreSQL | [Notes](SQL/1179.%20Reformat%20Department%20Table.md) | Solved |
 | 1378 | Replace Employee ID With The Unique Identifier | [LeetCode #1378](https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/) | SQL, LEFT JOIN, COALESCE | PostgreSQL | [Notes](SQL/1378.%20Replace%20Employee%20ID%20With%20The%20Unique%20Identifier.md) | Solved |
+| 1407 | Top Travellers | [LeetCode #1407](https://leetcode.com/problems/top-travellers/) | SQL, LEFT JOIN, GROUP BY, Aggregate Functions, COALESCE, ORDER BY | PostgreSQL | [Notes](SQL/1407.%20Top%20Travellers.md) | Solved |
 
 ### Linked List
 
@@ -118,6 +119,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 | 1389 | Create Target Array in the Given Order | [LeetCode #1389](https://leetcode.com/problems/create-target-array-in-the-given-order/) | Arrays, ArrayList, Simulation, Insertion | Java | [Notes](array/1389.%20Create%20Target%20Array%20in%20the%20Given%20Order.md) | Solved |
 | 1437 | Check If All 1's Are at Least Length K Places Away | [LeetCode #1437](https://leetcode.com/problems/check-if-all-1s-are-at-least-length-k-places-away/) | Arrays, Index Tracking, Greedy | Java | [Notes](array/1437.%20Check%20If%20All%201's%20Are%20at%20Least%20Length%20K%20Places%20Away.md) | Solved |
 | 1534 | Count Good Triplets | [LeetCode #1534](https://leetcode.com/problems/count-good-triplets/) | Arrays, Brute Force, Nested Loops | Java | [Notes](array/1534.%20Count%20Good%20Triplets.md) | Solved |
+| 1566 | Detect Pattern of Length M Repeated K or More Times | [LeetCode #1566](https://leetcode.com/problems/detect-pattern-of-length-m-repeated-k-or-more-times/) | Arrays, Brute Force, Pattern Matching | Java | [Notes](array/1566.%20Detect%20Pattern%20of%20Length%20M%20Repeated%20K%20or%20More%20Times.md) | Solved |
 | 1752 | Check if Array Is Sorted and Rotated | [LeetCode #1752](https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/) | Arrays, Circular Array, Rotation | Java | [Notes](array/1752.%20Check%20if%20Array%20Is%20Sorted%20and%20Rotated.md) | Solved |
 | 1920 | Build Array from Permutation | [LeetCode #1920](https://leetcode.com/problems/build-array-from-permutation/) | Arrays, Permutations, In-place Encoding | Java | [Notes](array/1920.%20Build%20Array%20from%20Permutation.md) | Solved |
 | 1929 | Concatenation of Array | [LeetCode #1929](https://leetcode.com/problems/concatenation-of-array/) | Arrays, Simulation, Index Mapping | Java | [Notes](array/1929.%20Concatenation%20of%20Array.md) | Solved |
@@ -169,6 +171,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── 1148. Article Views I.md
 │   ├── 1179. Reformat Department Table.md
 │   ├── 1378. Replace Employee ID With The Unique Identifier.md
+│   ├── 1407. Top Travellers.md
 │   ├── 183. Customers Who Never Order
 │   ├── 197. Rising Temperature
 │   ├── 627. Swap Sex of Employees.md
@@ -186,6 +189,7 @@ A personal repository dedicated to tracking coding problem solutions, intuition,
 │   ├── 1389. Create Target Array in the Given Order.md
 │   ├── 1437. Check If All 1's Are at Least Length K Places Away.md
 │   ├── 1534. Count Good Triplets.md
+│   ├── 1566. Detect Pattern of Length M Repeated K or More Times.md
 │   ├── 1752. Check if Array Is Sorted and Rotated.md
 │   ├── 1920. Build Array from Permutation.md
 │   ├── 1929. Concatenation of Array.md
